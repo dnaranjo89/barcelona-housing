@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Sagrera — Histórico de precios y volumen (2001-2026)</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #1a1a2e; color: #eee; line-height: 1.5;
+}
+header {
+    background: linear-gradient(135deg, #16213e 0%, #1a1a2e 100%);
+    padding: 24px 32px; border-bottom: 1px solid #333;
+}
+header h1 { font-size: 1.7rem; font-weight: 700; }
+header .subtitle { color: #888; margin-top: 6px; font-size: 0.95rem; }
+header a { color: #4ecdc4; }
+nav { padding: 8px 32px; background: #0f1a2c; border-bottom: 1px solid #222; font-size: 0.85rem; }
+nav a { color: #4ecdc4; text-decoration: none; margin-right: 16px; }
+nav a:hover { text-decoration: underline; }
+main { max-width: 1300px; margin: 0 auto; padding: 24px 32px 48px; }
+.summary {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px; margin-bottom: 28px;
+}
+.kpi {
+    background: #16213e; padding: 14px 16px; border-radius: 8px; border-left: 3px solid #4ecdc4;
+}
+.kpi .label { font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; }
+.kpi .value { font-size: 1.4rem; font-weight: 700; color: #fff; margin-top: 4px; }
+.kpi .sub { font-size: 0.7rem; color: #777; margin-top: 4px; }
+section.chart-section {
+    background: #16213e; border-radius: 10px; padding: 20px 24px; margin-bottom: 22px;
+    border: 1px solid #222;
+}
+section.chart-section h2 { font-size: 1.1rem; color: #4ecdc4; margin-bottom: 4px; }
+section.chart-section .desc {
+    font-size: 0.75rem; color: #888; margin-bottom: 12px; line-height: 1.4;
+}
+section.chart-section .desc a { color: #7ad; text-decoration: none; }
+section.chart-section .desc a:hover { text-decoration: underline; }
+.chart-container { position: relative; height: 320px; }
+.combined-chart { height: 480px; }
+.legend-row {
+    display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.78rem;
+    color: #aaa; margin-top: 8px;
+}
+.legend-row .dot {
+    display: inline-block; width: 12px; height: 12px; border-radius: 3px;
+    margin-right: 5px; vertical-align: middle;
+}
+table.sources {
+    width: 100%; border-collapse: collapse; font-size: 0.82rem;
+    background: #16213e; border-radius: 8px; overflow: hidden;
+}
+table.sources th, table.sources td {
+    padding: 10px 12px; border-bottom: 1px solid #222; text-align: left; vertical-align: top;
+}
+table.sources th { background: #0f1a2c; color: #4ecdc4; font-weight: 600; }
+table.sources a { color: #7ad; text-decoration: none; }
+table.sources a:hover { text-decoration: underline; }
+.tag {
+    display: inline-block; padding: 2px 6px; border-radius: 3px;
+    font-size: 0.65rem; font-weight: 600; text-transform: uppercase;
+    margin-left: 6px; vertical-align: middle;
+}
+.tag-actual { background: #1d4d4a; color: #4ecdc4; }
+.tag-derived { background: #4d3d1d; color: #f9a825; }
+.tag-proxy { background: #4d2c1d; color: #ff8a65; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header>
+    <h1>🏠 La Sagrera — Histórico completo (2001-2026)</h1>
+    <div class="subtitle">
+        Distrito de Sant Andreu · Codi de barri 61 · Datos agregados de 8 fuentes
+        — <a href="index.html">← volver al mapa</a>
+    </div>
+</header>
+<nav>
+    <a href="#summary">Resumen</a>
+    <a href="#combined">Comparativa de precios</a>
+    <a href="#asking">Precio anuncio (Idealista)</a>
+    <a href="#asking-monthly">Idealista mensual (16+ años)</a>
+    <a href="#transacted">Precio escriturado</a>
+    <a href="#tinsa">Tinsa IMIE (distrito)</a>
+    <a href="#cadastral">Catastro</a>
+    <a href="#volume">Volumen</a>
+    <a href="#sources">Fuentes</a>
+</nav>
+
+<main>
+    <section id="summary">
+        <h2 style="margin-bottom:14px;">Resumen rápido</h2>
+        <div class="summary" id="summaryGrid"></div>
+    </section>
+
+    <section class="chart-section" id="combined">
+        <h2>Comparativa de todas las series €/m²</h2>
+        <p class="desc">
+            Cuatro fuentes superpuestas: <strong>asking</strong> (Idealista vía Open Data BCN, anuncios),
+            <strong>asking_derived</strong> (extrapolación 2007-2008 desde índice base 2008=100, anclado en 2010),
+            <strong>transacted</strong> (escriturados, Open Data BCN/notarios), y <strong>Tinsa IMIE</strong> (tasaciones,
+            distrito Sant Andreu como proxy para todo el distrito). Útil para ver la magnitud relativa entre los
+            distintos tipos de precio.
+        </p>
+        <div class="chart-container combined-chart"><canvas id="combined-chart"></canvas></div>
+    </section>
+
+    <section class="chart-section" id="asking">
+        <h2>Precio anuncio €/m² <span class="tag tag-actual">Actual</span> <span class="tag tag-derived">Extrapolado</span></h2>
+        <p class="desc">
+            Datos directos del Ajuntament a partir de listings Idealista
+            (<a href="https://opendata-ajuntament.barcelona.cat/data/en/dataset/habitatges-2na-ma" target="_blank">habitatges-2na-ma</a>,
+            anual 2009-2015) más extrapolación 2007-2011 desde la serie de índices
+            (<a href="https://opendata-ajuntament.barcelona.cat/data/en/dataset/h2mave-totalt1b" target="_blank">h2mave-totalt1b</a>,
+            base 2008 = 100) anclada en 2010 = 3 227 €/m².
+        </p>
+        <div class="chart-container"><canvas id="asking-chart"></canvas></div>
+    </section>
+
+    <section class="chart-section" id="asking-monthly">
+        <h2>Anuncio Idealista mensual <span class="tag tag-proxy">Distrito Sant Andreu × ratio Sagrera/SA</span></h2>
+        <p class="desc">
+            Serie histórica <strong>mensual</strong> publicada por Idealista en su sala de prensa
+            (<a href="https://www.idealista.com/sala-de-prensa/informes-precio-vivienda/venta/cataluna/barcelona-provincia/barcelona/sant-andreu/historico/" target="_blank">Sant Andreu — histórico</a>),
+            <strong>205 puntos desde 2009-04 hasta 2026-04</strong>. Como Idealista no expone una página por barri,
+            calibramos la serie del distrito multiplicándola por el ratio
+            <strong id="ratio-info">—</strong> (media de Sagrera / Sant Andreu en los años 2009-2015 con dato actual de Open Data BCN).
+            <em>Limitación:</em> asume que Sagrera mantiene su prima/descuento sobre el distrito a lo largo del tiempo.
+            Scraping puntual vía Wayback Machine.
+        </p>
+        <div class="chart-container"><canvas id="asking-monthly-chart"></canvas></div>
+    </section>
+
+    <section class="chart-section" id="transacted">
+        <h2>Precio escriturado €/m² <span class="tag tag-actual">Trimestral</span></h2>
+        <p class="desc">
+            Precio efectivo de venta (transacciones notariales) extraído de
+            <a href="https://github.com/lucaabdu/housepricesbcn" target="_blank">housepricesbcn</a>, cuya fuente original es
+            <a href="https://opendata-ajuntament.barcelona.cat/data/en/dataset/est-mercat-immobiliari-compravenda-preu-mitja-trimestral" target="_blank">est-mercat-immobiliari-compravenda-preu-mitja-trimestral</a>.
+            Las cifras 2023+ marcadas como <em>estimated_*</em> proceden de extrapolación con índices Idealista (revisar).
+        </p>
+        <div class="chart-container"><canvas id="transacted-chart"></canvas></div>
+    </section>
+
+    <section class="chart-section" id="tinsa">
+        <h2>Tinsa IMIE — distrito Sant Andreu €/m² (tasaciones) <span class="tag tag-proxy">Proxy de distrito</span></h2>
+        <p class="desc">
+            Serie trimestral de tasaciones (Índice de Mercados Inmobiliarios Españoles) para todo el distrito Sant Andreu.
+            <strong>101 trimestres</strong> desde 2001-Q1 hasta 2026-Q1 — la serie más larga disponible para el área.
+            Granularidad de distrito, no de barri; sirve como contexto histórico.
+            Fuente: <a href="https://www.tinsa.es/precio-vivienda/catalunya/barcelona/barcelona/sant-andreu/" target="_blank">Tinsa</a>
+            (scraping puntual del HTML público, 2026-05-05).
+        </p>
+        <div class="chart-container"><canvas id="tinsa-chart"></canvas></div>
+    </section>
+
+    <section class="chart-section" id="cadastral">
+        <h2>Valor catastral unitario €/m² <span class="tag tag-actual">Anual</span></h2>
+        <p class="desc">
+            Valor de tasación catastral oficial (≈ 50% del precio de mercado, usado para impuestos).
+            Fuente:
+            <a href="https://opendata-ajuntament.barcelona.cat/data/en/dataset/est-cadastre-habitatges-valor-cadastral" target="_blank">est-cadastre-habitatges-valor-cadastral</a>.
+            Se promedia sobre las secciones censales del barrio.
+        </p>
+        <div class="chart-container"><canvas id="cadastral-chart"></canvas></div>
+    </section>
+
+    <section class="chart-section" id="volume">
+        <h2>Volumen — operaciones y m² escriturados <span class="tag tag-actual">Anual</span></h2>
+        <p class="desc">
+            Indicadores de actividad del mercado en el barrio (no precios). Fuente: registros notariales
+            (<a href="https://opendata-ajuntament.barcelona.cat/data/en/dataset/notaris_compravendes_trans_tip_us" target="_blank">notaris_compravendes_trans_tip_us</a>
+            y <a href="https://opendata-ajuntament.barcelona.cat/data/en/dataset/notaris_compravendes_trans_tip_us_sup" target="_blank">..._sup</a>),
+            sólo uso residencial.
+            Nota: 2026 sólo cubre los primeros meses publicados.
+        </p>
+        <div class="chart-container"><canvas id="volume-chart"></canvas></div>
+    </section>
+
+    <section id="sources">
+        <h2 style="margin-bottom:12px; color:#4ecdc4;">Fuentes utilizadas</h2>
+        <table class="sources" id="sourcesTable">
+            <thead>
+                <tr><th>Fuente</th><th>Editor</th><th>Cobertura para Sagrera</th><th>Licencia</th></tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <h3 style="margin-top:24px; color:#4ecdc4; font-size:0.95rem;">Fuentes adicionales identificadas (requieren token o no son scrapeables)</h3>
+        <table class="sources" style="margin-top:8px;">
+            <thead><tr><th>Fuente</th><th>Por qué no integrada</th><th>Alternativa</th></tr></thead>
+            <tbody>
+                <tr>
+                    <td><a href="https://developers.idealista.com/access-request" target="_blank">Idealista API oficial</a></td>
+                    <td>Requiere solicitud y aprobación de credenciales OAuth</td>
+                    <td>Si das tokens, podemos consultar su API de listings (granularidad anuncio individual)</td>
+                </tr>
+                <tr>
+                    <td><a href="https://www.trovimap.com/precio-vivienda/España" target="_blank">Trovimap</a></td>
+                    <td>SPA Angular con endpoint <code>/historical/stats</code> oculto + CORS estricto + ToS prohíbe scraping</td>
+                    <td>Inspección manual del navegador (HAR). Frágil</td>
+                </tr>
+                <tr>
+                    <td><a href="https://www.fotocasa.es/indice-precio-vivienda/barcelona-capital/la-sagrera" target="_blank">Fotocasa Índice Vivienda</a></td>
+                    <td>HTML estático sólo muestra mes actual; histórico se carga vía XHR no público</td>
+                    <td>Inspección manual + replay de la llamada XHR (puede romperse)</td>
+                </tr>
+                <tr>
+                    <td><a href="https://www.habitaclia.com/" target="_blank">Habitaclia</a> · <a href="https://www.pisos.com/" target="_blank">Pisos.com</a></td>
+                    <td>404 en URLs con slug "la-sagrera"; necesitan navegación JS / anti-bot</td>
+                    <td>Headless browser puntual</td>
+                </tr>
+                <tr>
+                    <td><a href="https://github.com/paezha/idealista18" target="_blank">idealista18</a> (Sci. Data 2024)</td>
+                    <td>Sólo año 2018; requiere descargar paquete R con micro-listings + spatial-join contra <code>barris.geojson</code></td>
+                    <td>Dataset de investigación; útil para validación de un único corte</td>
+                </tr>
+                <tr>
+                    <td><a href="https://www.ine.es/" target="_blank">INE — IPV</a> · <a href="https://www.bde.es/wbe/es/estadisticas/" target="_blank">Banco de España</a> · <a href="https://www.mitma.gob.es/informacion-para-el-ciudadano/informacion-estadistica/vivienda-y-actuaciones-urbanas/estadisticas/precios-de-vivienda/precios-de-vivienda-precio-medio-del-m2" target="_blank">MITMA</a> · <a href="https://www.cien.notariado.org/" target="_blank">CIEN Notariado</a> · <a href="https://www.registradores.org/" target="_blank">Registradores</a></td>
+                    <td>Granularidad provincial / municipal — no llegan a barri</td>
+                    <td>Útiles como contexto nacional</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<script>
+const COLORS = {
+    asking_actual: '#4ecdc4',
+    asking_derived_annual: '#f9a825',
+    asking_derived_semestral: '#ffd54f',
+    transacted: '#7c4dff',
+    cadastral: '#9ccc65',
+    transactions_count: '#42a5f5',
+    m2_residencial: '#ec407a',
+    tinsa_sant_andreu: '#ff8a65',
+    idealista_sa_monthly: '#26c6da',
+};
+
+function fmt(n) {
+    if (n === null || n === undefined) return '—';
+    return Number(n).toLocaleString('es-ES', { maximumFractionDigits: 0 });
+}
+
+// Chart.js dark theme defaults
+Chart.defaults.color = '#aaa';
+Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
+Chart.defaults.font.family = "'Segoe UI', Roboto, sans-serif";
+
+function lineChart(ctxId, datasets, opts = {}) {
+    const ctx = document.getElementById(ctxId);
+    return new Chart(ctx, {
+        type: 'line',
+        data: { datasets },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            interaction: { mode: 'nearest', intersect: false, axis: 'x' },
+            scales: {
+                x: { type: 'category', ticks: { autoSkip: true, maxRotation: 0 } },
+                y: { ticks: { callback: v => fmt(v) }, grid: { color: 'rgba(255,255,255,0.04)' } },
+                ...(opts.scales || {})
+            },
+            plugins: {
+                legend: { position: 'top', labels: { boxWidth: 12, padding: 14 } },
+                tooltip: {
+                    callbacks: {
+                        label: (item) => {
+                            const lbl = item.dataset.label || '';
+                            const v = item.parsed.y;
+                            const unit = item.dataset.unit || '';
+                            return `${lbl}: ${fmt(v)} ${unit}`;
+                        }
+                    }
+                }
+            }
+        }
+    });
+}
+
+function toPoints(series) {
+    return series.data.map(d => ({ x: d.period, y: d.value, _src: d.source }));
+}
+
+async function init() {
+    const data = await fetch('sagrera_history.json').then(r => r.json());
+    const S = data.series;
+
+    // KPI summary
+    const grid = document.getElementById('summaryGrid');
+    const buildKpi = (label, value, sub) => {
+        const el = document.createElement('div');
+        el.className = 'kpi';
+        el.innerHTML = `<div class="label">${label}</div><div class="value">${value}</div><div class="sub">${sub || ''}</div>`;
+        grid.appendChild(el);
+    };
+    const last = arr => (arr && arr.length ? arr[arr.length - 1] : null);
+    const first = arr => (arr && arr.length ? arr[0] : null);
+
+    const askL = last(S.asking_actual.data);
+    const askF = first(S.asking_actual.data);
+    const trxL = last(S.transacted.data);
+    const trxF = first(S.transacted.data);
+    const tinsaL = last(S.tinsa_sant_andreu.data);
+    const tinsaF = first(S.tinsa_sant_andreu.data);
+    const m2L = last(S.m2_residencial.data);
+    const cntL = last(S.transactions_count.data);
+
+    if (askL) buildKpi('Último anuncio €/m² (Idealista, anual)', `${fmt(askL.value)} €`, askL.period);
+    if (trxL) buildKpi('Último escriturado €/m²', `${fmt(trxL.value)} €`, `${trxL.period} · ${trxL.source}`);
+    if (tinsaL) buildKpi('Tasación Tinsa €/m² (distrito)', `${fmt(tinsaL.value)} €`, tinsaL.period);
+    if (cntL) buildKpi('Operaciones residenciales 2025', `${fmt(cntL.value)}`, 'notarial · año');
+    if (m2L) buildKpi('m² residencial transferidos 2025', `${fmt(m2L.value)} m²`, 'notarial · año');
+    if (tinsaF && tinsaL)
+        buildKpi('Tinsa: cambio acumulado', `${((tinsaL.value / tinsaF.value - 1) * 100).toFixed(0)} %`,
+                 `${tinsaF.period} → ${tinsaL.period}`);
+
+    // Combined chart — overlay all €/m² series on common period axis
+    const allPeriods = new Set();
+    [S.asking_actual, S.asking_derived_annual, S.asking_derived_semestral, S.transacted, S.tinsa_sant_andreu, S.idealista_sa_monthly]
+        .forEach(s => s.data.forEach(d => allPeriods.add(d.period)));
+    const sorted = [...allPeriods].sort();
+
+    function aligned(series) {
+        const map = new Map(series.data.map(d => [d.period, d.value]));
+        return sorted.map(p => ({ x: p, y: map.has(p) ? map.get(p) : null }));
+    }
+    lineChart('combined-chart', [
+        {
+            label: 'Tinsa Sant Andreu (tasación, distrito)',
+            data: aligned(S.tinsa_sant_andreu),
+            borderColor: COLORS.tinsa_sant_andreu, backgroundColor: COLORS.tinsa_sant_andreu + '33',
+            tension: 0.25, pointRadius: 0, borderWidth: 1.6, unit: '€/m²', spanGaps: true,
+        },
+        {
+            label: 'Anuncio Idealista mensual (Sagrera proxy)',
+            data: aligned(S.idealista_sa_monthly),
+            borderColor: COLORS.idealista_sa_monthly, backgroundColor: COLORS.idealista_sa_monthly + '33',
+            tension: 0.2, pointRadius: 0, borderWidth: 1.6, unit: '€/m²', spanGaps: true,
+        },
+        {
+            label: 'Anuncio Idealista (actual)',
+            data: aligned(S.asking_actual),
+            borderColor: COLORS.asking_actual, backgroundColor: COLORS.asking_actual + '33',
+            tension: 0.2, pointRadius: 4, borderWidth: 2.5, unit: '€/m²', spanGaps: true,
+        },
+        {
+            label: 'Anuncio (extrapolado anual 2007-2011)',
+            data: aligned(S.asking_derived_annual),
+            borderColor: COLORS.asking_derived_annual, backgroundColor: COLORS.asking_derived_annual + '33',
+            tension: 0.2, pointRadius: 3, borderWidth: 2, borderDash: [5, 5], unit: '€/m²', spanGaps: true,
+        },
+        {
+            label: 'Escriturado (notarial)',
+            data: aligned(S.transacted),
+            borderColor: COLORS.transacted, backgroundColor: COLORS.transacted + '33',
+            tension: 0.2, pointRadius: 0, borderWidth: 2.5, unit: '€/m²', spanGaps: true,
+        },
+    ]);
+
+    // Asking-only
+    lineChart('asking-chart', [
+        { label: 'Anuncio (€/m², actual)', data: toPoints(S.asking_actual),
+          borderColor: COLORS.asking_actual, pointRadius: 5, borderWidth: 2.5, tension: 0.15, unit: '€/m²' },
+        { label: 'Anuncio (extrapolado anual)', data: toPoints(S.asking_derived_annual),
+          borderColor: COLORS.asking_derived_annual, pointRadius: 4, borderWidth: 2, borderDash: [5, 5], tension: 0.15, unit: '€/m²' },
+        { label: 'Anuncio (extrapolado semestral)', data: toPoints(S.asking_derived_semestral),
+          borderColor: COLORS.asking_derived_semestral, pointRadius: 3, borderWidth: 1.5, borderDash: [2, 4], tension: 0.15, unit: '€/m²' },
+    ]);
+
+    // Transacted only
+    lineChart('transacted-chart', [
+        { label: 'Escriturado €/m²', data: toPoints(S.transacted),
+          borderColor: COLORS.transacted, pointRadius: 3, borderWidth: 2, tension: 0.15, unit: '€/m²' },
+    ]);
+
+    // Tinsa
+    lineChart('tinsa-chart', [
+        { label: 'Tinsa IMIE Sant Andreu €/m²', data: toPoints(S.tinsa_sant_andreu),
+          borderColor: COLORS.tinsa_sant_andreu, pointRadius: 0, borderWidth: 1.8, tension: 0.2, unit: '€/m²' },
+    ]);
+
+    // Idealista monthly (Sant Andreu calibrated to Sagrera)
+    const ratioInfo = S.idealista_sa_monthly.calibration;
+    document.getElementById('ratio-info').textContent =
+        ratioInfo ? `${ratioInfo.ratio.toFixed(4)} (años ${ratioInfo.overlap_years[0]}-${ratioInfo.overlap_years[ratioInfo.overlap_years.length-1]})` : '—';
+    lineChart('asking-monthly-chart', [
+        { label: 'Anuncio €/m² (Sagrera ≈ SA × ratio)', data: toPoints(S.idealista_sa_monthly),
+          borderColor: COLORS.idealista_sa_monthly, pointRadius: 0, borderWidth: 1.8, tension: 0.2, unit: '€/m²' },
+        { label: 'Anuncio Sagrera (actual OD BCN)', data: toPoints(S.asking_actual),
+          borderColor: COLORS.asking_actual, pointRadius: 5, borderWidth: 0, showLine: false, unit: '€/m²' },
+    ]);
+
+    // Idealista monthly KPI
+    const idmL = last(S.idealista_sa_monthly.data);
+    const idmF = first(S.idealista_sa_monthly.data);
+    if (idmL) buildKpi('Anuncio mensual €/m² (proxy)', `${fmt(idmL.value)} €`, idmL.period);
+    if (idmF && idmL) buildKpi('Anuncio: cambio acumulado',
+        `${((idmL.value / idmF.value - 1) * 100).toFixed(0)} %`, `${idmF.period} → ${idmL.period}`);
+
+    // Cadastral
+    lineChart('cadastral-chart', [
+        { label: 'Valor catastral unitario €/m²', data: toPoints(S.cadastral),
+          borderColor: COLORS.cadastral, pointRadius: 4, borderWidth: 2, tension: 0.15, unit: '€/m²' },
+    ]);
+
+    // Volume — two y-axes
+    const volChart = new Chart(document.getElementById('volume-chart'), {
+        type: 'line',
+        data: {
+            datasets: [
+                { label: 'Operaciones residenciales (n.º)', data: toPoints(S.transactions_count),
+                  borderColor: COLORS.transactions_count, backgroundColor: COLORS.transactions_count + '33',
+                  pointRadius: 4, borderWidth: 2, tension: 0.15, yAxisID: 'y1', unit: 'ops' },
+                { label: 'm² residenciales transferidos', data: toPoints(S.m2_residencial),
+                  borderColor: COLORS.m2_residencial, backgroundColor: COLORS.m2_residencial + '33',
+                  pointRadius: 4, borderWidth: 2, tension: 0.15, yAxisID: 'y2', unit: 'm²' },
+            ],
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            interaction: { mode: 'nearest', intersect: false, axis: 'x' },
+            scales: {
+                x: { type: 'category' },
+                y1: { type: 'linear', position: 'left',
+                      ticks: { callback: v => fmt(v) }, title: { display: true, text: 'operaciones' } },
+                y2: { type: 'linear', position: 'right', grid: { drawOnChartArea: false },
+                      ticks: { callback: v => fmt(v) }, title: { display: true, text: 'm²' } },
+            },
+            plugins: { legend: { position: 'top', labels: { boxWidth: 12, padding: 14 } } }
+        }
+    });
+
+    // Sources table
+    const tbody = document.querySelector('#sourcesTable tbody');
+    for (const s of data.sources) {
+        const cov = Object.values(S).find(ser => ser.source_id === s.id);
+        let coverage = '';
+        if (cov && cov.data && cov.data.length) {
+            coverage = `${cov.label} · ${cov.data.length} pts (${cov.data[0].period} → ${cov.data[cov.data.length - 1].period})`;
+        }
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td><a href="${s.url}" target="_blank" rel="noopener">${s.title}</a></td>
+            <td>${s.publisher || ''}</td>
+            <td>${coverage}</td>
+            <td>${s.license || ''}</td>`;
+        tbody.appendChild(tr);
+    }
+}
+
+init().catch(err => {
+    document.body.insertAdjacentHTML('afterbegin',
+        `<div style="padding:20px; background:#7a1c1c; color:#fff;">Error: ${err}</div>`);
+});
+</script>
+</body>
+</html>

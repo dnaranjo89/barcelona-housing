@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barcelona Housing — by Neighborhood (multi-source 2009-2026)</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #1a1a2e;
+            color: #eee;
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #16213e 0%, #1a1a2e 100%);
+            padding: 15px 20px;
+            border-bottom: 1px solid #333;
+        }
+        
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            font-size: 0.9rem;
+            color: #888;
+        }
+        
+        .main-content {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        
+        #map {
+            flex: 1;
+            min-height: 400px;
+        }
+        
+        .sidebar {
+            width: 320px;
+            background: #16213e;
+            padding: 20px;
+            overflow-y: auto;
+            border-left: 1px solid #333;
+        }
+        
+        .controls {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .control-group {
+            margin-bottom: 20px;
+        }
+        
+        .control-group:last-child {
+            margin-bottom: 0;
+        }
+        
+        label {
+            display: block;
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .period-display {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #4ecdc4;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            -webkit-appearance: none;
+            background: #333;
+            border-radius: 4px;
+            outline: none;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #4ecdc4;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+        
+        .play-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        
+        button {
+            background: #4ecdc4;
+            color: #1a1a2e;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        
+        button:hover {
+            background: #45b7aa;
+            transform: translateY(-1px);
+        }
+        
+        button.secondary {
+            background: #333;
+            color: #eee;
+        }
+        
+        button.secondary:hover {
+            background: #444;
+        }
+        
+        .legend {
+            margin-top: 20px;
+        }
+        
+        .legend h3 {
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            color: #888;
+        }
+        
+        .legend-gradient {
+            height: 20px;
+            border-radius: 4px;
+            margin-bottom: 5px;
+        }
+        
+        .legend-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #888;
+        }
+        
+        .stats {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+        }
+        
+        .stats h3 {
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            color: #888;
+        }
+        
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #2a2a4a;
+        }
+        
+        .stat-label {
+            color: #888;
+        }
+        
+        .stat-value {
+            font-weight: 600;
+            color: #4ecdc4;
+        }
+        
+        .info-panel {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+        
+        .info-panel h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: #4ecdc4;
+        }
+        
+        .info-panel .neighborhood-name {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 15px;
+        }
+        
+        .info-panel .price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+        }
+        
+        .info-panel .price-label {
+            font-size: 0.8rem;
+            color: #888;
+        }
+        
+        .trend {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #333;
+        }
+        
+        .trend-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            font-size: 0.85rem;
+        }
+        
+        .trend-positive {
+            color: #4ecdc4;
+        }
+        
+        .trend-negative {
+            color: #ff6b6b;
+        }
+        
+        .no-data {
+            color: #666;
+            font-style: italic;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                max-height: 40vh;
+            }
+        }
+
+        /* Neighborhood history modal */
+        .modal-overlay {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.75);
+            display: none;
+            align-items: center; justify-content: center;
+            z-index: 9999;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal {
+            width: min(960px, 94vw);
+            max-height: 92vh;
+            background: #16213e;
+            border: 1px solid #2a3552;
+            border-radius: 12px;
+            display: flex; flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+        }
+        .modal-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid #2a3552;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .modal-header h2 { font-size: 1.2rem; margin: 0; }
+        .modal-header .sub { font-size: 0.78rem; color: #8aa; margin-top: 2px; }
+        .modal-close {
+            background: transparent; border: 0; color: #aaa;
+            font-size: 1.4rem; cursor: pointer; padding: 4px 10px;
+        }
+        .modal-close:hover { color: #fff; }
+        .modal-body {
+            padding: 16px 20px;
+            overflow-y: auto;
+        }
+        .modal-tabs {
+            display: flex; gap: 4px;
+            border-bottom: 1px solid #2a3552;
+            margin-bottom: 12px; flex-wrap: wrap;
+        }
+        .modal-tab {
+            padding: 8px 14px; cursor: pointer;
+            background: transparent; color: #aaa; border: 0;
+            border-bottom: 2px solid transparent;
+            font-size: 0.85rem;
+        }
+        .modal-tab.active {
+            color: #4ecdc4; border-bottom-color: #4ecdc4;
+        }
+        .modal-chart-wrap { height: 360px; position: relative; }
+        .modal-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px; margin-bottom: 14px;
+        }
+        .modal-kpi {
+            background: #0f1a2c; padding: 10px 12px; border-radius: 8px;
+            border-left: 3px solid #4ecdc4;
+        }
+        .modal-kpi .l { font-size: 0.7rem; color: #8aa; text-transform: uppercase; letter-spacing: 0.5px; }
+        .modal-kpi .v { font-size: 1.15rem; font-weight: 600; color: #4ecdc4; margin-top: 2px; }
+        .modal-kpi .s { font-size: 0.7rem; color: #888; margin-top: 2px; }
+        .modal-empty { color: #888; font-style: italic; padding: 30px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏠 Barcelona Housing — Neighborhood Atlas</h1>
+            <div class="subtitle">Multi-source historical data per <em>barri</em> · 2009 → 2026 · Open Data BCN + Idealista · <a href="calculadora.html" style="color:#4ecdc4;">🧮 Calculadora compra vs alquiler →</a> · <a href="sagrera.html" style="color:#4ecdc4;">📍 La Sagrera deep-dive →</a></div>
+        </header>
+        
+        <div class="main-content">
+            <div id="map"></div>
+            
+            <div class="sidebar">
+                <div class="controls">
+                    <div class="control-group">
+                        <label>Indicator</label>
+                        <select id="indicatorSelect" style="width:100%; padding:8px 10px; background:#0f1a2c; color:#eee; border:1px solid #333; border-radius:6px; font-size:0.9rem;"></select>
+                        <div id="indicatorDescription" style="font-size:0.72rem; color:#888; margin-top:6px; line-height:1.35;"></div>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Time Period</label>
+                        <div class="period-display" id="periodDisplay">—</div>
+                        <input type="range" id="timeSlider" min="0" max="14" value="0">
+                    </div>
+
+                    <div class="play-controls">
+                        <button id="playBtn">▶ Play</button>
+                        <button id="resetBtn" class="secondary">⟲ Reset</button>
+                    </div>
+                </div>
+                
+                <div class="legend">
+                    <h3 id="legendTitle">Price per m² (€)</h3>
+                    <div class="legend-gradient" id="legendGradient"></div>
+                    <div class="legend-labels">
+                        <span id="minPrice">2,000</span>
+                        <span id="maxPrice">8,000</span>
+                    </div>
+                </div>
+                
+                <div class="stats">
+                    <h3>City Statistics</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Average Price</span>
+                        <span class="stat-value" id="avgPrice">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Highest</span>
+                        <span class="stat-value" id="highestNeighborhood">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Lowest</span>
+                        <span class="stat-value" id="lowestNeighborhood">-</span>
+                    </div>
+                </div>
+                
+                <div class="info-panel" id="infoPanel">
+                    <h3 id="selectedName">Hover over a neighborhood</h3>
+                    <div class="neighborhood-name" id="selectedDistrict"></div>
+                    <div class="price" id="selectedPrice">-</div>
+                    <div class="price-label">€ per m²</div>
+                    <div class="data-source" id="dataSource" style="font-size: 0.7rem; color: #666; margin-top: 4px;"></div>
+                    <div class="trend" id="trendInfo" style="display: none;">
+                        <div class="trend-item">
+                            <span id="prevPeriodLabel">vs Previous Period</span>
+                            <span id="qtrChange">-</span>
+                        </div>
+                        <div class="trend-item">
+                            <span id="yoyLabel">vs Same Period Last Year</span>
+                            <span id="yearChange">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-note" id="sourcesPanel" style="margin-top: 20px; font-size: 0.75rem; color: #aaa; padding: 12px; background: #1a1a2e; border-radius: 8px;">
+                    <strong style="color:#4ecdc4;">Sources</strong>
+                    <ul id="sourcesList" style="list-style:none; margin-top:8px; padding-left:0;"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="historyModal" role="dialog" aria-modal="true">
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <h2 id="histTitle">—</h2>
+                    <div class="sub" id="histSub">—</div>
+                </div>
+                <button class="modal-close" id="histClose" aria-label="Close">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-summary" id="histKpis"></div>
+                <div class="modal-tabs" id="histTabs"></div>
+                <div class="modal-chart-wrap"><canvas id="histChart"></canvas></div>
+                <div id="histDeepLink" style="margin-top:14px; font-size:0.8rem; color:#888;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Global state
+        let map, geojsonLayer, geoData;
+        let datasets = null;          // full datasets.json
+        let activeIndicator = null;   // key into datasets.indicators
+        let priceData = null;         // = datasets.indicators[activeIndicator]
+        let currentPeriodIndex = 0;
+        let isPlaying = false;
+        let playInterval;
+        let selectedBarri = null;
+
+        // Color scale (mutable per indicator)
+        let minPriceScale = 2000;
+        let maxPriceScale = 8000;
+
+        function initMap() {
+            map = L.map('map', {
+                center: [41.3874, 2.1686],
+                zoom: 12,
+                zoomControl: true
+            });
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+                maxZoom: 19
+            }).addTo(map);
+        }
+
+        // 9-stop diverging palette (ColorBrewer RdYlBu reversed) for finer discrimination
+        const COLOR_STOPS = [
+            '#313695', '#4575b4', '#74add1', '#abd9e9',
+            '#ffffbf',
+            '#fdae61', '#f46d43', '#d73027', '#a50026',
+        ];
+
+        function getColor(price) {
+            if (price === null || price === undefined || price === 0) return '#333';
+            // Use log scaling so a 3000→9000 price range produces a wider visible gradient
+            const lo = Math.log(Math.max(1, minPriceScale));
+            const hi = Math.log(Math.max(2, maxPriceScale));
+            const v = Math.log(Math.max(1, price));
+            const t = Math.max(0, Math.min(1, (v - lo) / (hi - lo)));
+            const segs = COLOR_STOPS.length - 1;
+            const idx = Math.min(segs - 1, Math.floor(t * segs));
+            const localT = (t * segs) - idx;
+            return interpolateColor(COLOR_STOPS[idx], COLOR_STOPS[idx + 1], localT);
+        }
+
+        function interpolateColor(color1, color2, t) {
+            const c1 = hexToRgb(color1);
+            const c2 = hexToRgb(color2);
+            const r = Math.round(c1.r + (c2.r - c1.r) * t);
+            const g = Math.round(c1.g + (c2.g - c1.g) * t);
+            const b = Math.round(c1.b + (c2.b - c1.b) * t);
+            return rgbToHex(r, g, b);
+        }
+        function hexToRgb(hex) {
+            const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+            return { r: parseInt(m[1], 16), g: parseInt(m[2], 16), b: parseInt(m[3], 16) };
+        }
+        function rgbToHex(r, g, b) {
+            return '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('');
+        }
+
+        function style(feature) {
+            if (!priceData) {
+                return { fillColor: '#333', weight: 1, opacity: 1, color: '#444', fillOpacity: 0.5 };
+            }
+            const barriCode = feature.properties.BARRI;
+            const period = priceData.periods[currentPeriodIndex];
+            const barriData = priceData.data[period]?.[barriCode];
+            const price = barriData?.price || 0;
+            return {
+                fillColor: getColor(price),
+                weight: 1, opacity: 1, color: '#444', fillOpacity: 0.8
+            };
+        }
+
+        function highlightFeature(e) {
+            const layer = e.target;
+            layer.setStyle({ weight: 3, color: '#fff', fillOpacity: 0.9 });
+            layer.bringToFront();
+            updateInfoPanel(layer.feature);
+        }
+        function resetHighlight(e) {
+            geojsonLayer.resetStyle(e.target);
+            if (!selectedBarri) resetInfoPanel();
+        }
+        function onEachFeature(feature, layer) {
+            layer.on({
+                mouseover: highlightFeature,
+                mouseout: resetHighlight,
+                click: function() {
+                    selectedBarri = feature.properties.BARRI;
+                    updateInfoPanel(feature);
+                    openHistoryModal(feature);
+                }
+            });
+        }
+
+        // Format helpers
+        function formatValue(v) {
+            if (v === null || v === undefined) return '-';
+            if (priceData.unit === 'transactions') return Math.round(v).toLocaleString('es-ES');
+            return v.toLocaleString('es-ES', {maximumFractionDigits: 0});
+        }
+        function unitSuffix() {
+            return priceData.unit === '€/m²' ? ' €/m²' :
+                   priceData.unit === 'transactions' ? ' sales' : '';
+        }
+
+        function sourceForIndicator() {
+            const sid = priceData.source_id;
+            return datasets.sources.find(s => s.id === sid);
+        }
+
+        function updateInfoPanel(feature) {
+            const barriCode = feature.properties.BARRI;
+            const barriName = feature.properties.NOM;
+            const period = priceData.periods[currentPeriodIndex];
+            const barriData = priceData.data[period]?.[barriCode];
+
+            document.getElementById('selectedName').textContent = barriName;
+            const priceEl = document.getElementById('selectedPrice');
+            priceEl.classList.remove('no-data');
+
+            if (barriData) {
+                document.getElementById('selectedDistrict').textContent = barriData.district || '';
+                priceEl.textContent = formatValue(barriData.price);
+                document.querySelector('.price-label').textContent = priceData.unit;
+
+                const sourceEl = document.getElementById('dataSource');
+                const src = sourceForIndicator();
+                let label;
+                if (barriData.level === 'district') {
+                    label = `⚠ Datos de distrito (proxy, no del barri exacto)`;
+                    sourceEl.style.color = '#ffa726';
+                } else if (barriData.level === 'barri') {
+                    label = `📊 Datos a nivel de barri (Fotocasa)`;
+                    sourceEl.style.color = '#4ecdc4';
+                } else if (barriData.source === 'actual') {
+                    label = `📊 ${src ? src.title.split('—').slice(-1)[0].trim() : 'Actual data'}`;
+                    sourceEl.style.color = '#4ecdc4';
+                } else if (barriData.source && barriData.source.includes('district')) {
+                    label = `📈 Estimated (${barriData.source.replace('estimated_district_', '')} trend)`;
+                    sourceEl.style.color = '#81c784';
+                } else {
+                    label = '📈 Estimated (city trend)';
+                    sourceEl.style.color = '#f9a825';
+                }
+                sourceEl.innerHTML = src
+                    ? `${label} · <a href="${src.url}" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">source</a>`
+                    : label;
+
+                const trendInfo = document.getElementById('trendInfo');
+                trendInfo.style.display = 'block';
+
+                // Previous period
+                const prevQtrEl = document.getElementById('qtrChange');
+                if (currentPeriodIndex > 0) {
+                    const prev = priceData.data[priceData.periods[currentPeriodIndex - 1]]?.[barriCode];
+                    if (prev && prev.price) {
+                        const change = ((barriData.price - prev.price) / prev.price * 100).toFixed(1);
+                        prevQtrEl.textContent = (change > 0 ? '+' : '') + change + '%';
+                        prevQtrEl.className = change >= 0 ? 'trend-positive' : 'trend-negative';
+                    } else { prevQtrEl.textContent = '-'; prevQtrEl.className = ''; }
+                } else { prevQtrEl.textContent = '-'; prevQtrEl.className = ''; }
+
+                // YoY (4 quarters back if quarterly, 1 step back if annual)
+                const yoyStep = priceData.granularity === 'quarterly' ? 4 : 1;
+                const yearEl = document.getElementById('yearChange');
+                if (currentPeriodIndex >= yoyStep) {
+                    const ago = priceData.data[priceData.periods[currentPeriodIndex - yoyStep]]?.[barriCode];
+                    if (ago && ago.price) {
+                        const change = ((barriData.price - ago.price) / ago.price * 100).toFixed(1);
+                        yearEl.textContent = (change > 0 ? '+' : '') + change + '%';
+                        yearEl.className = change >= 0 ? 'trend-positive' : 'trend-negative';
+                    } else { yearEl.textContent = '-'; yearEl.className = ''; }
+                } else { yearEl.textContent = '-'; yearEl.className = ''; }
+            } else {
+                document.getElementById('selectedDistrict').textContent = '';
+                priceEl.textContent = 'No data';
+                priceEl.classList.add('no-data');
+                document.getElementById('dataSource').textContent = '';
+                document.getElementById('trendInfo').style.display = 'none';
+            }
+        }
+
+        function resetInfoPanel() {
+            document.getElementById('selectedName').textContent = 'Hover over a neighborhood';
+            document.getElementById('selectedDistrict').textContent = '';
+            document.getElementById('selectedPrice').textContent = '-';
+            document.getElementById('dataSource').textContent = '';
+            document.getElementById('trendInfo').style.display = 'none';
+        }
+
+        function updateStats() {
+            const period = priceData.periods[currentPeriodIndex];
+            const periodData = priceData.data[period];
+            if (!periodData) return;
+            const prices = Object.values(periodData).map(d => d.price).filter(p => p > 0);
+            if (!prices.length) return;
+            const avg = prices.reduce((a, b) => a + b, 0) / prices.length;
+            document.getElementById('avgPrice').textContent = formatValue(avg) + (priceData.unit === '€/m²' ? ' €' : '');
+
+            let highest = { price: -Infinity, name: '' }, lowest = { price: Infinity, name: '' };
+            for (const data of Object.values(periodData)) {
+                if (data.price > highest.price) highest = { price: data.price, name: data.name };
+                if (data.price < lowest.price && data.price > 0) lowest = { price: data.price, name: data.name };
+            }
+            const trim = n => (n.length > 15 ? n.substring(0, 15) + '…' : n);
+            document.getElementById('highestNeighborhood').textContent = `${trim(highest.name)} (${formatValue(highest.price)})`;
+            document.getElementById('lowestNeighborhood').textContent = `${trim(lowest.name)} (${formatValue(lowest.price)})`;
+        }
+
+        function updateMap() {
+            document.getElementById('periodDisplay').textContent = priceData.periods[currentPeriodIndex];
+            document.getElementById('timeSlider').value = currentPeriodIndex;
+            if (geojsonLayer) geojsonLayer.setStyle(style);
+            updateStats();
+            if (selectedBarri) {
+                const f = geoData.features.find(x => x.properties.BARRI === selectedBarri);
+                if (f) updateInfoPanel(f);
+            }
+        }
+
+        function togglePlay() {
+            isPlaying = !isPlaying;
+            const btn = document.getElementById('playBtn');
+            if (isPlaying) {
+                btn.textContent = '⏸ Pause';
+                playInterval = setInterval(() => {
+                    currentPeriodIndex++;
+                    if (currentPeriodIndex >= priceData.periods.length) currentPeriodIndex = 0;
+                    updateMap();
+                }, 1000);
+            } else {
+                btn.textContent = '▶ Play';
+                clearInterval(playInterval);
+            }
+        }
+
+        // Color scale: stable across the whole indicator (1st-99th percentile of all
+        // values seen in any period). Combined with the multi-stop palette + log
+        // mapping in getColor(), this preserves temporal comparability while still
+        // showing meaningful contrast even at boom-time prices.
+        function computeScale() {
+            const all = [];
+            for (const p of priceData.periods) {
+                for (const d of Object.values(priceData.data[p] || {})) {
+                    if (d.price > 0) all.push(d.price);
+                }
+            }
+            if (!all.length) { minPriceScale = 0; maxPriceScale = 1; return; }
+            all.sort((a, b) => a - b);
+            const lo = all[Math.floor(all.length * 0.01)];
+            const hi = all[Math.floor(all.length * 0.99)];
+            minPriceScale = Math.floor(lo);
+            maxPriceScale = Math.ceil(hi);
+            if (maxPriceScale === minPriceScale) maxPriceScale = minPriceScale + 1;
+        }
+
+        function setupLegend() {
+            document.getElementById('legendGradient').style.background =
+                'linear-gradient(to right, ' + COLOR_STOPS.join(', ') + ')';
+            document.getElementById('minPrice').textContent =
+                minPriceScale.toLocaleString('es-ES') + (priceData.unit === '€/m²' ? '€' : '');
+            document.getElementById('maxPrice').textContent =
+                maxPriceScale.toLocaleString('es-ES') + (priceData.unit === '€/m²' ? '€' : '');
+            document.getElementById('legendTitle').textContent = priceData.label;
+        }
+
+        function setIndicator(id) {
+            activeIndicator = id;
+            priceData = datasets.indicators[id];
+            currentPeriodIndex = Math.min(currentPeriodIndex, priceData.periods.length - 1);
+            if (currentPeriodIndex < 0) currentPeriodIndex = 0;
+
+            // Update YoY label
+            document.getElementById('prevPeriodLabel').textContent =
+                priceData.granularity === 'quarterly' ? 'vs Previous Quarter' : 'vs Previous Year';
+            document.getElementById('yoyLabel').textContent =
+                priceData.granularity === 'quarterly' ? 'vs Same Quarter Last Year' : 'vs Year Before';
+
+            document.getElementById('indicatorDescription').textContent = priceData.description || '';
+            document.getElementById('timeSlider').max = priceData.periods.length - 1;
+
+            computeScale();
+            setupLegend();
+            updateMap();
+        }
+
+        function renderSources() {
+            const list = document.getElementById('sourcesList');
+            list.innerHTML = '';
+            for (const s of datasets.sources) {
+                const li = document.createElement('li');
+                li.style.marginBottom = '8px';
+                li.innerHTML = `<a href="${s.url}" target="_blank" rel="noopener" style="color:#7fd; text-decoration:none;">▸ ${s.title}</a>` +
+                    `<div style="color:#888; font-size:0.7rem; margin-left:10px;">` +
+                    `${s.publisher} · ${s.coverage || ''}${s.license ? ' · ' + s.license : ''}` +
+                    (s.note ? `<br><em style="color:#777;">${s.note}</em>` : '') +
+                    `</div>`;
+                list.appendChild(li);
+            }
+        }
+
+        function renderIndicatorSelect() {
+            const sel = document.getElementById('indicatorSelect');
+            sel.innerHTML = '';
+            for (const [id, ind] of Object.entries(datasets.indicators)) {
+                const opt = document.createElement('option');
+                opt.value = id;
+                opt.textContent = ind.label;
+                sel.appendChild(opt);
+            }
+            sel.addEventListener('change', e => setIndicator(e.target.value));
+        }
+
+        async function init() {
+            initMap();
+            try {
+                const [dsRes, geoRes] = await Promise.all([
+                    fetch('datasets.json'),
+                    fetch('barris.geojson')
+                ]);
+                datasets = await dsRes.json();
+                geoData = await geoRes.json();
+
+                renderIndicatorSelect();
+                renderSources();
+                priceData = datasets.indicators['asking'] || datasets.indicators['transacted'];
+                activeIndicator = datasets.indicators['asking'] ? 'asking' : 'transacted';
+
+                geojsonLayer = L.geoJSON(geoData, { style, onEachFeature }).addTo(map);
+                map.fitBounds(geojsonLayer.getBounds());
+
+                setIndicator(activeIndicator);
+
+                document.getElementById('timeSlider').addEventListener('input', e => {
+                    currentPeriodIndex = parseInt(e.target.value);
+                    updateMap();
+                });
+                document.getElementById('playBtn').addEventListener('click', togglePlay);
+                document.getElementById('resetBtn').addEventListener('click', () => {
+                    if (isPlaying) togglePlay();
+                    currentPeriodIndex = 0;
+                    selectedBarri = null;
+                    updateMap();
+                    resetInfoPanel();
+                });
+
+                // Modal close handlers
+                document.getElementById('histClose').addEventListener('click', closeHistoryModal);
+                document.getElementById('historyModal').addEventListener('click', (e) => {
+                    if (e.target.id === 'historyModal') closeHistoryModal();
+                });
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') closeHistoryModal();
+                });
+            } catch (err) {
+                console.error('Error loading data:', err);
+                document.body.insertAdjacentHTML('afterbegin',
+                    `<div style="padding:20px; background:#7a1c1c; color:#fff;">Failed to load datasets.json — run <code>python3 build_data.py</code> first. ${err}</div>`);
+            }
+        }
+
+        // ============ Neighborhood history modal ============
+        let histChart = null;
+        let histActiveTab = 'all';
+        let histCurrentFeature = null;
+
+        const INDICATOR_COLORS = {
+            transacted: '#7c4dff',
+            asking: '#4ecdc4',
+            asking_2009_2015: '#80deea',
+            cadastral: '#9ccc65',
+            transactions: '#ff8a65',
+            fotocasa_sale_annual: '#f06292',
+            fotocasa_sale_monthly: '#ec407a',
+            fotocasa_rent_annual: '#ffb74d',
+            fotocasa_rent_monthly: '#ffa726',
+        };
+
+        function getBarriHistory(code) {
+            // For each indicator, return [{period, value, source, level}] for this barri code
+            const out = {};
+            for (const [key, ind] of Object.entries(datasets.indicators)) {
+                const series = [];
+                let anyDistrict = false;
+                for (const p of ind.periods) {
+                    const cell = ind.data[p] && ind.data[p][code];
+                    if (cell && cell.price !== undefined && cell.price !== null) {
+                        series.push({ period: p, value: cell.price, source: cell.source, level: cell.level });
+                    } else if (cell && cell.transactions !== undefined) {
+                        series.push({ period: p, value: cell.transactions, source: cell.source, level: cell.level });
+                    } else if (cell && cell.value !== undefined) {
+                        series.push({ period: p, value: cell.value, source: cell.source, level: cell.level });
+                    }
+                    if (cell && cell.level === 'district') anyDistrict = true;
+                }
+                out[key] = { label: ind.label, unit: ind.unit, data: series, anyDistrict };
+            }
+            return out;
+        }
+
+        function fmt(n) {
+            if (n === null || n === undefined) return '—';
+            return Number(n).toLocaleString('es-ES', { maximumFractionDigits: 0 });
+        }
+
+        // Tab definitions: each tab shows a curated set of series with consistent units
+        const HIST_TABS = [
+            { key: 'compra',       label: 'Compra €/m²',   axisTitle: '€/m²',
+              series: ['fotocasa_sale_annual', 'transacted', 'asking', 'asking_2009_2015'] },
+            { key: 'operaciones',  label: 'Operaciones/año', axisTitle: 'ventas/año',
+              series: ['transactions'] },
+            { key: 'alquiler',     label: 'Alquiler €/mes', axisTitle: '€/mes',
+              series: ['fotocasa_rent_annual', 'fotocasa_rent_monthly'] },
+            { key: 'catastral',    label: 'Catastral €/m²', axisTitle: '€/m²',
+              series: ['cadastral'] },
+        ];
+
+        // Short, distinctive labels for the chart legend (avoids 4 "Asking" lines)
+        const SHORT_LABELS = {
+            fotocasa_sale_annual: 'Fotocasa anual (asking, real barri)',
+            fotocasa_sale_monthly: 'Fotocasa últimos 13m (asking)',
+            transacted: 'Notarial escriturado (real)',
+            asking: 'Idealista distrito × ratio barri (interp. tiempo-variable)',
+            asking_2009_2015: 'OD BCN 2009-2015 (legacy)',
+            cadastral: 'Valor catastral',
+            transactions: 'Operaciones notariales',
+            fotocasa_rent_annual: 'Alquiler · Fotocasa anual',
+            fotocasa_rent_monthly: 'Alquiler · Fotocasa últimos 13m',
+        };
+
+        // Series rendered as dashed (rent / proxy / legacy)
+        const SERIES_DASHED = new Set([
+            'fotocasa_rent_annual', 'fotocasa_rent_monthly',
+            'asking', 'asking_2009_2015',
+        ]);
+
+        // Series styling: which is the "primary" line per tab vs. faded reference lines
+        const SERIES_PRIMARY = {
+            fotocasa_sale_annual: true,
+            transacted: true,
+            transactions: true,
+            fotocasa_rent_annual: true,
+            cadastral: true,
+        };
+
+        function bestAskingPoint(history) {
+            // Returns the most reliable latest €/m² point: prefer Fotocasa barri, then transacted, then Idealista monthly.
+            const order = [
+                { key: 'fotocasa_sale_annual', label: 'Fotocasa', requireBarri: true },
+                { key: 'transacted',           label: 'Transacted (notarial)' },
+                { key: 'fotocasa_sale_annual', label: 'Fotocasa (proxy distrito)' }, // accept district fallback
+                { key: 'asking',               label: 'Idealista mensual (calibrado)' },
+            ];
+            for (const opt of order) {
+                const s = history[opt.key];
+                if (!s || !s.data.length) continue;
+                const last = s.data[s.data.length - 1];
+                if (opt.requireBarri && s.anyDistrict) continue;
+                return { value: last.value, period: last.period, source: opt.label, isProxy: s.anyDistrict || opt.label.includes('proxy') };
+            }
+            return null;
+        }
+
+        function renderHistChart(history, focus) {
+            const ctx = document.getElementById('histChart');
+            if (histChart) { histChart.destroy(); histChart = null; }
+
+            const tab = HIST_TABS.find(t => t.key === focus) || HIST_TABS[0];
+            const datasetsArr = [];
+            const allPeriods = new Set();
+
+            tab.series.forEach(k => {
+                const s = history[k];
+                if (!s || !s.data.length) return;
+                s.data.forEach(d => allPeriods.add(d.period));
+            });
+            const sortedPeriods = [...allPeriods].sort();
+            if (!sortedPeriods.length) {
+                ctx.parentElement.innerHTML = '<div class="modal-empty">Sin datos en esta categoría para este barri.</div>';
+                return;
+            }
+
+            tab.series.forEach(k => {
+                const s = history[k];
+                if (!s || !s.data.length) return;
+                const map = new Map(s.data.map(d => [d.period, d.value]));
+                const points = sortedPeriods.map(p => ({ x: p, y: map.has(p) ? map.get(p) : null }));
+                const isPrimary = !!SERIES_PRIMARY[k];
+                const isDashed = SERIES_DASHED.has(k);
+                const color = INDICATOR_COLORS[k] || '#aaa';
+                datasetsArr.push({
+                    label: (SHORT_LABELS[k] || k) + (s.anyDistrict ? ' ⚠ distrito' : ''),
+                    data: points,
+                    borderColor: color,
+                    backgroundColor: color + (isPrimary ? '22' : '11'),
+                    tension: 0.2,
+                    pointRadius: isPrimary ? 3 : 2,
+                    pointHoverRadius: 5,
+                    borderWidth: isPrimary ? 2.5 : 1.5,
+                    borderDash: isDashed ? [6, 4] : (isPrimary ? [] : [3, 3]),
+                    spanGaps: true,
+                    _unit: s.unit || '',
+                });
+            });
+
+            const scales = {
+                x: { type: 'category', ticks: { autoSkip: true, maxRotation: 0, color: '#aaa' },
+                     grid: { color: 'rgba(255,255,255,0.04)' } },
+                y: { position: 'left', ticks: { color: '#aaa', callback: v => fmt(v) },
+                     grid: { color: 'rgba(255,255,255,0.04)' },
+                     title: { display: true, text: tab.axisTitle, color: '#888' } },
+            };
+
+            histChart = new Chart(ctx, {
+                type: 'line',
+                data: { datasets: datasetsArr },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false, axis: 'x' },
+                    hover: { mode: 'index', intersect: false, axis: 'x' },
+                    scales,
+                    plugins: {
+                        legend: { position: 'top', labels: { color: '#ccc', boxWidth: 12, padding: 12, font: { size: 11 } } },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false,
+                            backgroundColor: 'rgba(15, 26, 44, 0.95)',
+                            titleColor: '#fff',
+                            bodyColor: '#ddd',
+                            borderColor: '#4ecdc4',
+                            borderWidth: 1,
+                            padding: 10,
+                            itemSort: (a, b) => (b.parsed.y || 0) - (a.parsed.y || 0),
+                            callbacks: {
+                                title: (items) => items[0]?.label || '',
+                                label: (item) => {
+                                    if (item.parsed.y === null || item.parsed.y === undefined) return null;
+                                    const u = item.dataset._unit || '';
+                                    return `  ${item.dataset.label}: ${fmt(item.parsed.y)} ${u}`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderHistHeadline(history) {
+            const wrap = document.getElementById('histKpis');
+            const best = bestAskingPoint(history);
+            if (!best) {
+                wrap.innerHTML = '<div class="modal-empty" style="grid-column:1/-1;">Sin datos de precio para este barri.</div>';
+                return;
+            }
+            // Compute YoY using same series
+            const sf = history.fotocasa_sale_annual;
+            let yoy = '—';
+            if (sf && sf.data.length >= 2) {
+                const arr = sf.data;
+                const last = arr[arr.length - 1].value;
+                const prev = arr[arr.length - 2].value;
+                if (prev) yoy = ((last / prev - 1) * 100).toFixed(1) + '%';
+            }
+            // Transacted latest
+            const tx = history.transacted;
+            const txLast = tx && tx.data.length ? tx.data[tx.data.length - 1] : null;
+            // Rent latest
+            const rt = history.fotocasa_rent_annual;
+            const rtLast = rt && rt.data.length ? rt.data[rt.data.length - 1] : null;
+
+            const proxyBadge = best.isProxy
+                ? '<span title="Proxy / no barri exacto" style="color:#ffa726; font-size:0.7rem;">⚠ proxy</span>'
+                : '<span style="color:#4ecdc4; font-size:0.7rem;">✓ barri</span>';
+
+            wrap.innerHTML = `
+                <div class="modal-kpi" style="border-left-color:#4ecdc4;">
+                    <div class="l">Precio asking · ${best.source} ${proxyBadge}</div>
+                    <div class="v">${fmt(best.value)} €/m²</div>
+                    <div class="s">${best.period} · YoY ${yoy}</div>
+                </div>
+                <div class="modal-kpi" style="border-left-color:#7c4dff;">
+                    <div class="l">Precio escriturado (notarial)</div>
+                    <div class="v">${txLast ? fmt(txLast.value) + ' €/m²' : '—'}</div>
+                    <div class="s">${txLast ? txLast.period : 'sin datos'}</div>
+                </div>
+                <div class="modal-kpi" style="border-left-color:#ffa726;">
+                    <div class="l">Alquiler (Fotocasa)</div>
+                    <div class="v">${rtLast ? fmt(rtLast.value) + ' €/mes' : '—'}</div>
+                    <div class="s">${rtLast ? rtLast.period : 'sin datos'}${rt && rt.anyDistrict ? ' · ⚠ distrito' : ''}</div>
+                </div>
+            `;
+        }
+
+        function renderHistTabs(history) {
+            const tabs = document.getElementById('histTabs');
+            tabs.innerHTML = '';
+            HIST_TABS.forEach(t => {
+                const hasData = t.series.some(k => history[k] && history[k].data.length);
+                if (!hasData) return;
+                const btn = document.createElement('button');
+                btn.className = 'modal-tab' + (t.key === histActiveTab ? ' active' : '');
+                btn.textContent = t.label;
+                btn.addEventListener('click', () => {
+                    histActiveTab = t.key;
+                    renderHistTabs(history);
+                    document.querySelector('.modal-chart-wrap').innerHTML = '<canvas id="histChart"></canvas>';
+                    renderHistChart(history, histActiveTab);
+                });
+                tabs.appendChild(btn);
+            });
+        }
+
+        function openHistoryModal(feature) {
+            histCurrentFeature = feature;
+            const code = feature.properties.BARRI;
+            const name = feature.properties.NOM || '—';
+            const district = feature.properties.DISTRICTE || '';
+
+            const history = getBarriHistory(code);
+            const totalPoints = Object.values(history).reduce((s, x) => s + x.data.length, 0);
+
+            document.getElementById('histTitle').textContent = `${name}`;
+            document.getElementById('histSub').textContent =
+                `Codi barri ${code} · districte ${district} · ${totalPoints} puntos en ${Object.values(history).filter(s => s.data.length).length} fuentes`;
+
+            const link = document.getElementById('histDeepLink');
+            if (String(code) === '61') {
+                link.innerHTML = '📍 <a href="sagrera.html" style="color:#4ecdc4;">Ver deep-dive completo de La Sagrera (Idealista mensual, Tinsa, etc.) →</a>';
+            } else {
+                link.innerHTML = '';
+            }
+
+            histActiveTab = 'compra';
+            if (totalPoints === 0) {
+                document.getElementById('histKpis').innerHTML = '';
+                document.getElementById('histTabs').innerHTML = '';
+                if (histChart) { histChart.destroy(); histChart = null; }
+                document.querySelector('.modal-chart-wrap').innerHTML =
+                    '<div class="modal-empty">No hay datos históricos para este barrio en ninguna fuente.</div>';
+            } else {
+                document.querySelector('.modal-chart-wrap').innerHTML = '<canvas id="histChart"></canvas>';
+                renderHistHeadline(history);
+                renderHistTabs(history);
+                renderHistChart(history, histActiveTab);
+            }
+            document.getElementById('historyModal').classList.add('open');
+        }
+
+        function closeHistoryModal() {
+            document.getElementById('historyModal').classList.remove('open');
+            if (histChart) { histChart.destroy(); histChart = null; }
+        }
+        // ============ end modal ============
+
+        init();
+    </script>
+</body>
+</html>

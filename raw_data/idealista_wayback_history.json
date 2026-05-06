@@ -1,0 +1,1142 @@
+{
+  "ciutat-vella": {
+    "20260505075152": {
+      "ref_period": "2026-04-01",
+      "district_summary": {
+        "name": "Ciutat Vella",
+        "price": 4755.0,
+        "var_monthly_pct": 0.3,
+        "var_quarterly_pct": -1.2,
+        "var_annual_pct": 1.1,
+        "max_hist_price": 4826.0,
+        "max_hist_date": "2025-09-01",
+        "var_vs_max_pct": -1.5
+      },
+      "barris": [
+        {
+          "name": "El Gòtic",
+          "price": 4943.0,
+          "var_monthly_pct": 0.3,
+          "var_quarterly_pct": -1.1,
+          "var_annual_pct": -0.9,
+          "max_hist_price": 5112.0,
+          "max_hist_date": "2017-05-01",
+          "var_vs_max_pct": -3.3
+        },
+        {
+          "name": "El Raval",
+          "price": 4123.0,
+          "var_monthly_pct": 1.5,
+          "var_quarterly_pct": 0.4,
+          "var_annual_pct": 1.3,
+          "max_hist_price": 4152.0,
+          "max_hist_date": "2025-11-01",
+          "var_vs_max_pct": -0.7
+        },
+        {
+          "name": "La Barceloneta",
+          "price": 5652.0,
+          "var_monthly_pct": 1.4,
+          "var_quarterly_pct": -2.2,
+          "var_annual_pct": -0.6,
+          "max_hist_price": 6092.0,
+          "max_hist_date": "2025-10-01",
+          "var_vs_max_pct": -7.2
+        },
+        {
+          "name": "Sant Pere - Santa Caterina i la Ribera",
+          "price": 5312.0,
+          "var_monthly_pct": 0.5,
+          "var_quarterly_pct": 0.0,
+          "var_annual_pct": 6.1,
+          "max_hist_price": 5312.0,
+          "max_hist_date": "2026-04-01",
+          "var_vs_max_pct": 0.0
+        }
+      ]
+    }
+  },
+  "eixample": {
+    "20240403070348": {
+      "ref_period": "2024-02-01",
+      "district_summary": {
+        "name": "Eixample",
+        "price": 5278.0,
+        "var_monthly_pct": 2.0,
+        "var_quarterly_pct": 3.8,
+        "var_annual_pct": 8.1,
+        "max_hist_price": 5278.0,
+        "max_hist_date": "2024-02-01",
+        "var_vs_max_pct": 0.0
+      },
+      "barris": [
+        {
+          "name": "El Fort Pienc",
+          "price": 4643.0,
+          "var_monthly_pct": 0.0,
+          "var_quarterly_pct": 1.6,
+          "var_annual_pct": 3.0,
+          "max_hist_price": 4650.0,
+          "max_hist_date": "2022-12-01",
+          "var_vs_max_pct": -0.1
+        },
+        {
+          "name": "L&#039;Antiga Esquerra de l&#039;Eixample",
+          "price": 5531.0,
+          "var_monthly_pct": 1.2,
+          "var_quarterly_pct": 3.4,
+          "var_annual_pct": 6.1,
+          "max_hist_price": 5638.0,
+          "max_hist_date": "2020-05-01",
+          "var_vs_max_pct": -1.9
+        },
+        {
+          "name": "La Dreta de l&#039;Eixample",
+          "price": 6878.0,
+          "var_monthly_pct": 2.0,
+          "var_quarterly_pct": 5.1,
+          "var_annual_pct": 3.9,
+          "max_hist_price": 6878.0,
+          "max_hist_date": "2024-02-01",
+          "var_vs_max_pct": 0.0
+        },
+        {
+          "name": "La Nova Esquerra de l&#039;Eixample",
+          "price": 4831.0,
+          "var_monthly_pct": -0.1,
+          "var_quarterly_pct": 3.8,
+          "var_annual_pct": 10.7,
+          "max_hist_price": 4864.0,
+          "max_hist_date": "2018-08-01",
+          "var_vs_max_pct": -0.7
+        },
+        {
+          "name": "La Sagrada Família",
+          "price": 4550.0,
+          "var_monthly_pct": 0.2,
+          "var_quarterly_pct": 1.1,
+          "var_annual_pct": 6.5,
+          "max_hist_price": 4550.0,
+          "max_hist_date": "2024-02-01",
+          "var_vs_max_pct": 0.0
+        },
+        {
+          "name": "Sant Antoni",
+          "price": 4496.0,
+          "var_monthly_pct": 1.7,
+          "var_quarterly_pct": 2.3,
+          "var_annual_pct": 5.9,
+          "max_hist_price": 4679.0,
+          "max_hist_date": "2018-09-01",
+          "var_vs_max_pct": -3.9
+        }
+      ]
+    },
+    "20260331085321": {
+      "ref_period": "2026-02-01",
+      "district_summary": {
+        "name": "Eixample",
+        "price": 6363.0,
+        "var_monthly_pct": 0.0,
+        "var_quarterly_pct": 1.3,
+        "var_annual_pct": 8.7,
+        "max_hist_price": 6363.0,
+        "max_hist_date": "2026-02-01",
+        "var_vs_max_pct": 0.0
+      },
+      "barris": [
+        {
+          "name": "El Fort Pienc",
+          "price": 5423.0,
+          "var_monthly_pct": 1.1,
+          "var_quarterly_pct": 1.8,
+          "var_annual_pct": 8.7,
+          "max_hist_price": 5423.0,
+          "max_hist_date": "2026-02-01",
+          "var_vs_max_pct": 0.0
+        },
+        {
+          "name": "L&#039;Antiga Esquerra de l&#039;Eixample",
+          "price": 6716.0,
+          "var_monthly_pct": -0.9,
+          "var_quarterly_pct": 0.1,
+          "var_annual_pct": 6.9,
+          "max_hist_price": 6835.0,
+          "max_hist_date": "2025-10-01",
+          "var_vs_max_pct": -1.7
+        },
+        {
+          "name": "La Dreta de l&#039;Eixample",
+          "price": 7819.0,
+          "var_monthly_pct": 0.0,
+          "var_quarterly_pct": 0.5,
+          "var_annual_pct": 6.5,
+          "max_hist_price": 7819.0,
+          "max_hist_date": "2026-02-01",
+          "var_vs_max_pct": 0.0
+        },
+        {
+          "name": "La Nova Esquerra de l&#039;Eixample",
+          "price": 5822.0,
+          "var_monthly_pct": 0.6,
+          "var_quarterly_pct": 3.8,
+          "var_annual_pct": 14.2,
+          "max_hist_price": 5822.0,
+          "max_hist_date": "2026-02-01",
+          "var_vs_max_pct": 0.0
+        },
+        {
+          "name": "La Sagrada Família",
+          "price": 5569.0,
+          "var_monthly_pct": -0.1,
+          "var_quarterly_pct": -1.3,
+          "var_annual_pct": 4.2,
+          "max_hist_price": 5645.0,
+          "max_hist_date": "2025-04-01",
+          "var_vs_max_pct": -1.4
+        },
+        {
+          "name": "Sant Antoni",
+          "price": 5574.0,
+          "var_monthly_pct": -0.6,
+          "var_quarterly_pct": -3.2,
+          "var_annual_pct": 14.1,
+          "max_hist_price": 5836.0,
+          "max_hist_date": "2025-10-01",
+          "var_vs_max_pct": -4.5
+        }
+      ]
+    }
+  },
+  "sants-montjuic": {
+    "20250621173149": {
+      "ref_period": "2025-05-01",
+      "district_summary": {
+        "name": "Sants-Montjuïc",
+        "price": 4292.0,
+        "var_monthly_pct": 0.3,
+        "var_quarterly_pct": 3.7,
+        "var_annual_pct": 17.4,
+        "max_hist_price": 4292.0,
+        "max_hist_date": "2025-05-01",
+        "var_vs_max_pct": 0.0
+      },
+      "barris": [
+        {
+          "name": "El Poble Sec - Parc de Montjuïc",
+          "price": 4493.0,
+          "var_monthly_pct": 1.1,
+          "var_quarterly_pct": 5.1,
+          "var_annual_pct": 16.0,
+          "max_hist_price": 4493.0,
+          "max_hist_date": "2025-05-01",
+          "var_vs_max_pct": 0.0
+        },
+        {
+          "name": "Hostafrancs",
+          "price": 4376.0,
+          "var_monthly_pct": -1.7,
+          "var_quarterly_pct": -3.4,
+          "var_annual_pct": 6.3,
+          "max_hist_price": 4529.0,
+          "max_hist_date": "2025-02-01",
+          "var_vs_max_pct": -3.4
+        },
+        {
+          "name": "La Bordeta",
+          "price": 4128.0,
+          "var_monthly_pct": null,
+          "var_quarterly_pct": 8.3,
+          "var_annual_pct": 18.9,
+          "max_hist_price": 4128.0,
+          "max_hist_date": "2025-05-01",
+          "var_vs_max_pct": 0.0
+        },
+        {
+          "name": "La Font de la Guatlla",
+          "price": 4165.0,
+          "var_monthly_pct": -1.3,
+          "var_quarterly_pct": 4.8,
+          "var_annual_pct": 8.9,
+          "max_hist_price": 4233.0,
+          "max_hist_date": "2024-12-01",
+          "var_vs_max_pct": -1.6
+        },
+        {
+          "name": "La Marina del Port",
+          "price": 3340.0,
+          "var_monthly_pct": -0.9,
+          "var_quarterly_pct": 7.3,
+          "var_annual_pct": 15.2,
+          "max_hist_price": 3533.0,
+          "max_hist_date": "2011-01-01",
+          "var_vs_max_pct": -5.5
+        },
+        {
+          "name": "Sants",
+          "price": 4581.0,
+          "var_monthly_pct": -1.7,
+          "var_quarterly_pct": -0.2,
+          "var_annual_pct": 14.5,
+          "max_hist_price": 4684.0,
+          "max_hist_date": "2025-03-01",
+          "var_vs_max_pct": -2.2
+        },
+        {
+          "name": "Sants - Badal",
+          "price": 4350.0,
+          "var_monthly_pct": 1.1,
+          "var_quarterly_pct": 2.9,
+          "var_annual_pct": 16.1,
+          "max_hist_price": 4350.0,
+          "max_hist_date": "2025-05-01",
+          "var_vs_max_pct": 0.0
+        }
+      ]
+    }
+  },
+  "les-corts": {
+    "20260505075007": {
+      "ref_period": "2026-04-01",
+      "district_summary": {
+        "name": "Les Corts",
+        "price": 6458.0,
+        "var_monthly_pct": 2.1,
+        "var_quarterly_pct": 1.6,
+        "var_annual_pct": 11.3,
+        "max_hist_price": 6458.0,
+        "max_hist_date": "2026-04-01",
+        "var_vs_max_pct": 0.0
+      },
+      "barris": [
+        {
+          "name": "La Maternitat i Sant Ramon",
+          "price": 5579.0,
+          "var_monthly_pct": 6.0,
+          "var_quarterly_pct": 3.9,
+          "var_annual_pct": 16.4,
+          "max_hist_price": 5579.0,
+          "max_hist_date": "2026-04-01",
+          "var_vs_max_pct": 0.0
+        },
+        {
+          "name": "Les Corts",
+          "price": 6417.0,
+          "var_monthly_pct": 0.4,
+          "var_quarterly_pct": 2.2,
+          "var_annual_pct": 13.3,
+          "max_hist_price": 6417.0,
+          "max_hist_date": "2026-04-01",
+          "var_vs_max_pct": 0.0
+        },
+        {
+          "name": "Pedralbes",
+          "price": 8604.0,
+          "var_monthly_pct": -1.7,
+          "var_quarterly_pct": -1.8,
+          "var_annual_pct": 21.7,
+          "max_hist_price": 8761.0,
+          "max_hist_date": "2026-01-01",
+          "var_vs_max_pct": -1.8
+        }
+      ]
+    }
+  },
+  "sarria-sant-gervasi": {
+    "20260505074958": {
+      "ref_period": "2026-04-01",
+      "district_summary": {
+        "name": "Sarrià-Sant Gervasi",
+        "price": 7000.0,
+        "var_monthly_pct": -0.1,
+        "var_quarterly_pct": 1.5,
+        "var_annual_pct": 12.2,
+        "max_hist_price": 7006.0,
+        "max_hist_date": "2026-03-01",
+        "var_vs_max_pct": -0.1
+      },
+      "barris": [
+        {
+          "name": "El Putxet i el Farró",
+          "price": 6216.0,
+          "var_monthly_pct": -0.1,
+          "var_quarterly_pct": 3.8,
+          "var_annual_pct": 9.2,
+          "max_hist_price": 6220.0,
+          "max_hist_date": "2026-03-01",
+          "var_vs_max_pct": -0.1
+        },
+        {
+          "name": "Les Tres Torres",
+          "price": 7494.0,
+          "var_monthly_pct": -0.8,
+          "var_quarterly_pct": 0.4,
+          "var_annual_pct": 9.6,
+          "max_hist_price": 7556.0,
+          "max_hist_date": "2026-03-01",
+          "var_vs_max_pct": -0.8
+        },
+        {
+          "name": "Sant Gervasi - Galvany",
+          "price": 7625.0,
+          "var_monthly_pct": 0.6,
+          "var_quarterly_pct": 2.5,
+          "var_annual_pct": 13.1,
+          "max_hist_price": 7625.0,
+          "max_hist_date": "2026-04-01",
+          "var_vs_max_pct": 0.0
+        },
+        {
+          "name": "Sant Gervasi - La Bonanova",
+          "price": 6992.0,
+          "var_monthly_pct": 0.1,
+          "var_quarterly_pct": 3.4,
+          "var_annual_pct": 19.6,
+          "max_hist_price": 6992.0,
+          "max_hist_date": "2026-04-01",
+          "var_vs_max_pct": 0.0
+        },
+        {
+          "name": "Sarrià",
+          "price": 7671.0,
+          "var_monthly_pct": -1.8,
+          "var_quarterly_pct": 0.9,
+          "var_annual_pct": 13.2,
+          "max_hist_price": 7810.0,
+          "max_hist_date": "2026-03-01",
+          "var_vs_max_pct": -1.8
+        },
+        {
+          "name": "Vallvidrera - El Tibidabo i les Planes",
+          "price": 4596.0,
+          "var_monthly_pct": null,
+          "var_quarterly_pct": -5.7,
+          "var_annual_pct": 3.1,
+          "max_hist_price": 4873.0,
+          "max_hist_date": "2026-01-01",
+          "var_vs_max_pct": -5.7
+        }
+      ]
+    }
+  },
+  "gracia": {
+    "20260505075032": {
+      "ref_period": "2026-04-01",
+      "district_summary": {
+        "name": "Gràcia",
+        "price": 5570.0,
+        "var_monthly_pct": 1.2,
+        "var_quarterly_pct": 3.1,
+        "var_annual_pct": 7.0,
+        "max_hist_price": 5570.0,
+        "max_hist_date": "2026-04-01",
+        "var_vs_max_pct": 0.0
+      },
+      "barris": [
+        {
+          "name": "El Camp d&#039;En Grassot i Gràcia Nova",
+          "price": 5895.0,
+          "var_monthly_pct": 1.3,
+          "var_quarterly_pct": 7.7,
+          "var_annual_pct": 7.4,
+          "max_hist_price": 5895.0,
+          "max_hist_date": "2026-04-01",
+          "var_vs_max_pct": 0.0
+        },
+        {
+          "name": "El Coll",
+          "price": 3920.0,
+          "var_monthly_pct": 2.0,
+          "var_quarterly_pct": 0.0,
+          "var_annual_pct": null,
+          "max_hist_price": 4037.0,
+          "max_hist_date": "2025-12-01",
+          "var_vs_max_pct": -2.9
+        },
+        {
+          "name": "La Salut",
+          "price": 5139.0,
+          "var_monthly_pct": 0.5,
+          "var_quarterly_pct": 7.5,
+          "var_annual_pct": 14.3,
+          "max_hist_price": 5139.0,
+          "max_hist_date": "2026-04-01",
+          "var_vs_max_pct": 0.0
+        },
+        {
+          "name": "Vallcarca i els Penitents",
+          "price": 5420.0,
+          "var_monthly_pct": 2.1,
+          "var_quarterly_pct": 3.6,
+          "var_annual_pct": 23.3,
+          "max_hist_price": 5420.0,
+          "max_hist_date": "2026-04-01",
+          "var_vs_max_pct": 0.0
+        },
+        {
+          "name": "Vila de Gràcia",
+          "price": 5857.0,
+          "var_monthly_pct": 1.7,
+          "var_quarterly_pct": 3.0,
+          "var_annual_pct": 5.9,
+          "max_hist_price": 5857.0,
+          "max_hist_date": "2026-04-01",
+          "var_vs_max_pct": 0.0
+        }
+      ]
+    }
+  },
+  "horta-guinardo": {
+    "20260505074952": {
+      "ref_period": "2026-04-01",
+      "district_summary": {
+        "name": "Horta Guinardó",
+        "price": 4004.0,
+        "var_monthly_pct": 1.8,
+        "var_quarterly_pct": 2.5,
+        "var_annual_pct": 10.6,
+        "max_hist_price": 4004.0,
+        "max_hist_date": "2026-04-01",
+        "var_vs_max_pct": 0.0
+      },
+      "barris": [
+        {
+          "name": "Can Baró",
+          "price": 3948.0,
+          "var_monthly_pct": -0.8,
+          "var_quarterly_pct": 2.8,
+          "var_annual_pct": -1.5,
+          "max_hist_price": 4265.0,
+          "max_hist_date": "2025-07-01",
+          "var_vs_max_pct": -7.4
+        },
+        {
+          "name": "El Baix Guinardó",
+          "price": 4895.0,
+          "var_monthly_pct": 2.1,
+          "var_quarterly_pct": -0.2,
+          "var_annual_pct": 8.1,
+          "max_hist_price": 4906.0,
+          "max_hist_date": "2026-01-01",
+          "var_vs_max_pct": -0.2
+        },
+        {
+          "name": "El Carmel",
+          "price": 3403.0,
+          "var_monthly_pct": 2.1,
+          "var_quarterly_pct": 6.7,
+          "var_annual_pct": 16.5,
+          "max_hist_price": 3403.0,
+          "max_hist_date": "2026-04-01",
+          "var_vs_max_pct": 0.0
+        },
+        {
+          "name": "El Guinardó",
+          "price": 4433.0,
+          "var_monthly_pct": 3.4,
+          "var_quarterly_pct": 4.2,
+          "var_annual_pct": 10.9,
+          "max_hist_price": 4433.0,
+          "max_hist_date": "2026-04-01",
+          "var_vs_max_pct": 0.0
+        },
+        {
+          "name": "Horta",
+          "price": 4156.0,
+          "var_monthly_pct": 4.1,
+          "var_quarterly_pct": 0.0,
+          "var_annual_pct": 15.0,
+          "max_hist_price": 4156.0,
+          "max_hist_date": "2026-04-01",
+          "var_vs_max_pct": 0.0
+        },
+        {
+          "name": "La Font d&#039;En Fargues",
+          "price": 4512.0,
+          "var_monthly_pct": -3.5,
+          "var_quarterly_pct": null,
+          "var_annual_pct": 12.4,
+          "max_hist_price": 4738.0,
+          "max_hist_date": "2026-02-01",
+          "var_vs_max_pct": -4.8
+        }
+      ]
+    }
+  },
+  "nou-barris": {
+    "20260325120751": {
+      "ref_period": "2026-02-01",
+      "district_summary": {
+        "name": "Nou Barris",
+        "price": 2976.0,
+        "var_monthly_pct": 1.0,
+        "var_quarterly_pct": 3.2,
+        "var_annual_pct": 14.5,
+        "max_hist_price": 2976.0,
+        "max_hist_date": "2026-02-01",
+        "var_vs_max_pct": 0.0
+      },
+      "barris": [
+        {
+          "name": "Can Peguera - El Turó de la Peira",
+          "price": 2865.0,
+          "var_monthly_pct": 2.6,
+          "var_quarterly_pct": 8.1,
+          "var_annual_pct": 17.1,
+          "max_hist_price": 2865.0,
+          "max_hist_date": "2026-02-01",
+          "var_vs_max_pct": 0.0
+        },
+        {
+          "name": "Ciutat Meridiana - Torre Baró - Vallbona",
+          "price": 1742.0,
+          "var_monthly_pct": -3.7,
+          "var_quarterly_pct": -5.0,
+          "var_annual_pct": 14.5,
+          "max_hist_price": 2016.0,
+          "max_hist_date": "2010-10-01",
+          "var_vs_max_pct": -13.6
+        },
+        {
+          "name": "La Prosperitat",
+          "price": 3438.0,
+          "var_monthly_pct": 1.1,
+          "var_quarterly_pct": 1.9,
+          "var_annual_pct": 18.5,
+          "max_hist_price": 3438.0,
+          "max_hist_date": "2026-02-01",
+          "var_vs_max_pct": 0.0
+        },
+        {
+          "name": "Les Roquetes - Canyelles",
+          "price": 2661.0,
+          "var_monthly_pct": 1.9,
+          "var_quarterly_pct": 2.2,
+          "var_annual_pct": 19.8,
+          "max_hist_price": 2719.0,
+          "max_hist_date": "2010-10-01",
+          "var_vs_max_pct": -2.1
+        },
+        {
+          "name": "Porta",
+          "price": 3676.0,
+          "var_monthly_pct": -1.7,
+          "var_quarterly_pct": 1.5,
+          "var_annual_pct": 13.1,
+          "max_hist_price": 3738.0,
+          "max_hist_date": "2026-01-01",
+          "var_vs_max_pct": -1.7
+        },
+        {
+          "name": "Vilapicina i la Torre Llobeta",
+          "price": 4019.0,
+          "var_monthly_pct": 0.7,
+          "var_quarterly_pct": 6.1,
+          "var_annual_pct": 13.1,
+          "max_hist_price": 4019.0,
+          "max_hist_date": "2026-02-01",
+          "var_vs_max_pct": 0.0
+        }
+      ]
+    }
+  },
+  "sant-andreu": {
+    "20250423231655": {
+      "ref_period": "2025-03-01",
+      "district_summary": {
+        "name": "Sant Andreu",
+        "price": 3496.0,
+        "var_monthly_pct": 0.7,
+        "var_quarterly_pct": -3.6,
+        "var_annual_pct": 8.3,
+        "max_hist_price": 3628.0,
+        "max_hist_date": "2024-12-01",
+        "var_vs_max_pct": -3.6
+      },
+      "barris": [
+        {
+          "name": "El Bon Pastor",
+          "price": 2336.0,
+          "var_monthly_pct": 4.6,
+          "var_quarterly_pct": 6.3,
+          "var_annual_pct": 12.8,
+          "max_hist_price": 2980.0,
+          "max_hist_date": "2011-07-01",
+          "var_vs_max_pct": -21.6
+        },
+        {
+          "name": "El Congrés i els Indians",
+          "price": 3741.0,
+          "var_monthly_pct": 4.8,
+          "var_quarterly_pct": 3.0,
+          "var_annual_pct": 12.8,
+          "max_hist_price": 3741.0,
+          "max_hist_date": "2025-03-01",
+          "var_vs_max_pct": 0.0
+        },
+        {
+          "name": "La Sagrera",
+          "price": 3866.0,
+          "var_monthly_pct": 1.1,
+          "var_quarterly_pct": 0.9,
+          "var_annual_pct": 6.0,
+          "max_hist_price": 3866.0,
+          "max_hist_date": "2025-03-01",
+          "var_vs_max_pct": 0.0
+        },
+        {
+          "name": "La Trinitat Vella",
+          "price": 1810.0,
+          "var_monthly_pct": 3.3,
+          "var_quarterly_pct": -4.8,
+          "var_annual_pct": -5.9,
+          "max_hist_price": 2382.0,
+          "max_hist_date": "2010-09-01",
+          "var_vs_max_pct": -24.0
+        },
+        {
+          "name": "Navas",
+          "price": 3948.0,
+          "var_monthly_pct": 4.4,
+          "var_quarterly_pct": 0.5,
+          "var_annual_pct": 13.2,
+          "max_hist_price": 4019.0,
+          "max_hist_date": "2024-11-01",
+          "var_vs_max_pct": -1.8
+        },
+        {
+          "name": "Sant Andreu",
+          "price": 4017.0,
+          "var_monthly_pct": 0.2,
+          "var_quarterly_pct": -4.0,
+          "var_annual_pct": 11.8,
+          "max_hist_price": 4183.0,
+          "max_hist_date": "2024-12-01",
+          "var_vs_max_pct": -4.0
+        }
+      ]
+    }
+  },
+  "sant-marti": {
+    "20230104141521": {
+      "ref_period": "2022-12-01",
+      "district_summary": {
+        "name": "Sant Martí",
+        "price": 3544.0,
+        "var_monthly_pct": -2.6,
+        "var_quarterly_pct": -6.0,
+        "var_annual_pct": -0.5,
+        "max_hist_price": 4085.0,
+        "max_hist_date": "2017-07-01",
+        "var_vs_max_pct": -13.2
+      },
+      "barris": [
+        {
+          "name": "Diagonal Mar i el Front Marítim del Poblenou",
+          "price": 7524.0,
+          "var_monthly_pct": -3.5,
+          "var_quarterly_pct": 7.1,
+          "var_annual_pct": 17.5,
+          "max_hist_price": 7798.0,
+          "max_hist_date": "2022-11-01",
+          "var_vs_max_pct": -3.5
+        },
+        {
+          "name": "El Besòs",
+          "price": 2184.0,
+          "var_monthly_pct": -1.2,
+          "var_quarterly_pct": -3.3,
+          "var_annual_pct": -7.8,
+          "max_hist_price": 3926.0,
+          "max_hist_date": "2017-08-01",
+          "var_vs_max_pct": -44.4
+        },
+        {
+          "name": "El Camp de l&#039;Arpa del Clot",
+          "price": 3725.0,
+          "var_monthly_pct": -1.9,
+          "var_quarterly_pct": -0.9,
+          "var_annual_pct": -0.4,
+          "max_hist_price": 3886.0,
+          "max_hist_date": "2018-04-01",
+          "var_vs_max_pct": -4.1
+        },
+        {
+          "name": "El Clot",
+          "price": 3644.0,
+          "var_monthly_pct": -1.1,
+          "var_quarterly_pct": -0.6,
+          "var_annual_pct": 0.0,
+          "max_hist_price": 3981.0,
+          "max_hist_date": "2019-09-01",
+          "var_vs_max_pct": -8.5
+        },
+        {
+          "name": "El Parc i la Llacuna del Poblenou",
+          "price": 4541.0,
+          "var_monthly_pct": 4.3,
+          "var_quarterly_pct": 0.3,
+          "var_annual_pct": 6.4,
+          "max_hist_price": 5007.0,
+          "max_hist_date": "2020-06-01",
+          "var_vs_max_pct": -9.3
+        },
+        {
+          "name": "El Poblenou",
+          "price": 4780.0,
+          "var_monthly_pct": 3.1,
+          "var_quarterly_pct": 2.3,
+          "var_annual_pct": 7.0,
+          "max_hist_price": 4912.0,
+          "max_hist_date": "2019-07-01",
+          "var_vs_max_pct": -2.7
+        },
+        {
+          "name": "La Verneda i la Pau",
+          "price": 2606.0,
+          "var_monthly_pct": -2.3,
+          "var_quarterly_pct": 0.8,
+          "var_annual_pct": 12.3,
+          "max_hist_price": 2839.0,
+          "max_hist_date": "2019-03-01",
+          "var_vs_max_pct": -8.2
+        },
+        {
+          "name": "La Vila Olímpica del Poblenou",
+          "price": 5226.0,
+          "var_monthly_pct": -1.8,
+          "var_quarterly_pct": 0.0,
+          "var_annual_pct": 0.0,
+          "max_hist_price": 6114.0,
+          "max_hist_date": "2018-04-01",
+          "var_vs_max_pct": -14.5
+        },
+        {
+          "name": "Provençals del Poblenou",
+          "price": 3319.0,
+          "var_monthly_pct": 2.0,
+          "var_quarterly_pct": 1.0,
+          "var_annual_pct": 6.3,
+          "max_hist_price": 3933.0,
+          "max_hist_date": "2014-09-01",
+          "var_vs_max_pct": -15.6
+        },
+        {
+          "name": "Sant Martí de Provençals",
+          "price": 2975.0,
+          "var_monthly_pct": 2.5,
+          "var_quarterly_pct": 0.6,
+          "var_annual_pct": 3.9,
+          "max_hist_price": 3098.0,
+          "max_hist_date": "2022-04-01",
+          "var_vs_max_pct": -4.0
+        }
+      ]
+    },
+    "20240118130705": {
+      "ref_period": "2023-12-01",
+      "district_summary": {
+        "name": "Sant Martí",
+        "price": 3804.0,
+        "var_monthly_pct": 1.3,
+        "var_quarterly_pct": 0.3,
+        "var_annual_pct": 5.5,
+        "max_hist_price": 4055.0,
+        "max_hist_date": "2009-08-01",
+        "var_vs_max_pct": -6.2
+      },
+      "barris": [
+        {
+          "name": "Diagonal Mar i el Front Marítim del Poblenou",
+          "price": 7136.0,
+          "var_monthly_pct": -1.5,
+          "var_quarterly_pct": -8.2,
+          "var_annual_pct": -7.2,
+          "max_hist_price": 7786.0,
+          "max_hist_date": "2019-07-01",
+          "var_vs_max_pct": -8.4
+        },
+        {
+          "name": "El Besòs",
+          "price": 2078.0,
+          "var_monthly_pct": -0.9,
+          "var_quarterly_pct": -7.0,
+          "var_annual_pct": -4.6,
+          "max_hist_price": 3966.0,
+          "max_hist_date": "2017-08-01",
+          "var_vs_max_pct": -47.6
+        },
+        {
+          "name": "El Camp de l&#039;Arpa del Clot",
+          "price": 3852.0,
+          "var_monthly_pct": 0.3,
+          "var_quarterly_pct": 3.2,
+          "var_annual_pct": -0.3,
+          "max_hist_price": 3932.0,
+          "max_hist_date": "2023-02-01",
+          "var_vs_max_pct": -2.0
+        },
+        {
+          "name": "El Clot",
+          "price": 3856.0,
+          "var_monthly_pct": 0.4,
+          "var_quarterly_pct": 1.9,
+          "var_annual_pct": 5.7,
+          "max_hist_price": 4020.0,
+          "max_hist_date": "2019-08-01",
+          "var_vs_max_pct": -4.1
+        },
+        {
+          "name": "El Parc i la Llacuna del Poblenou",
+          "price": 4649.0,
+          "var_monthly_pct": -0.2,
+          "var_quarterly_pct": 1.2,
+          "var_annual_pct": 1.1,
+          "max_hist_price": 5149.0,
+          "max_hist_date": "2020-06-01",
+          "var_vs_max_pct": -9.7
+        },
+        {
+          "name": "El Poblenou",
+          "price": 5029.0,
+          "var_monthly_pct": 1.1,
+          "var_quarterly_pct": 1.6,
+          "var_annual_pct": 5.3,
+          "max_hist_price": 5029.0,
+          "max_hist_date": "2023-12-01",
+          "var_vs_max_pct": 0.0
+        },
+        {
+          "name": "Provençals del Poblenou",
+          "price": 3699.0,
+          "var_monthly_pct": 0.9,
+          "var_quarterly_pct": 4.1,
+          "var_annual_pct": 11.2,
+          "max_hist_price": 3938.0,
+          "max_hist_date": "2014-09-01",
+          "var_vs_max_pct": -6.1
+        },
+        {
+          "name": "Sant Martí de Provençals",
+          "price": 2974.0,
+          "var_monthly_pct": -0.5,
+          "var_quarterly_pct": -1.2,
+          "var_annual_pct": -1.1,
+          "max_hist_price": 3071.0,
+          "max_hist_date": "2020-07-01",
+          "var_vs_max_pct": -3.2
+        }
+      ]
+    },
+    "20240828014913": {
+      "ref_period": "2024-07-01",
+      "district_summary": {
+        "name": "Sant Martí",
+        "price": 4171.0,
+        "var_monthly_pct": -0.1,
+        "var_quarterly_pct": 2.8,
+        "var_annual_pct": 9.2,
+        "max_hist_price": 4174.0,
+        "max_hist_date": "2024-06-01",
+        "var_vs_max_pct": -0.1
+      },
+      "barris": [
+        {
+          "name": "Diagonal Mar i el Front Marítim del Poblenou",
+          "price": 7570.0,
+          "var_monthly_pct": 2.8,
+          "var_quarterly_pct": 9.8,
+          "var_annual_pct": 3.9,
+          "max_hist_price": 7786.0,
+          "max_hist_date": "2019-07-01",
+          "var_vs_max_pct": -2.8
+        },
+        {
+          "name": "El Besòs",
+          "price": 2185.0,
+          "var_monthly_pct": -1.6,
+          "var_quarterly_pct": -3.2,
+          "var_annual_pct": -7.3,
+          "max_hist_price": 3966.0,
+          "max_hist_date": "2017-08-01",
+          "var_vs_max_pct": -44.9
+        },
+        {
+          "name": "El Camp de l&#039;Arpa del Clot",
+          "price": 3939.0,
+          "var_monthly_pct": 0.0,
+          "var_quarterly_pct": 0.8,
+          "var_annual_pct": 5.1,
+          "max_hist_price": 3939.0,
+          "max_hist_date": "2024-07-01",
+          "var_vs_max_pct": 0.0
+        },
+        {
+          "name": "El Clot",
+          "price": 4047.0,
+          "var_monthly_pct": 3.0,
+          "var_quarterly_pct": 8.7,
+          "var_annual_pct": 8.8,
+          "max_hist_price": 4047.0,
+          "max_hist_date": "2024-07-01",
+          "var_vs_max_pct": 0.0
+        },
+        {
+          "name": "El Parc i la Llacuna del Poblenou",
+          "price": 5136.0,
+          "var_monthly_pct": -1.8,
+          "var_quarterly_pct": 4.0,
+          "var_annual_pct": 14.1,
+          "max_hist_price": 5230.0,
+          "max_hist_date": "2024-06-01",
+          "var_vs_max_pct": -1.8
+        },
+        {
+          "name": "El Poblenou",
+          "price": 5616.0,
+          "var_monthly_pct": -1.2,
+          "var_quarterly_pct": 3.3,
+          "var_annual_pct": 15.3,
+          "max_hist_price": 5685.0,
+          "max_hist_date": "2024-06-01",
+          "var_vs_max_pct": -1.2
+        },
+        {
+          "name": "La Verneda i la Pau",
+          "price": 2662.0,
+          "var_monthly_pct": 2.7,
+          "var_quarterly_pct": 1.6,
+          "var_annual_pct": 7.7,
+          "max_hist_price": 2732.0,
+          "max_hist_date": "2024-01-01",
+          "var_vs_max_pct": -2.6
+        },
+        {
+          "name": "La Vila Olímpica del Poblenou",
+          "price": 5676.0,
+          "var_monthly_pct": 0.9,
+          "var_quarterly_pct": -4.8,
+          "var_annual_pct": -0.5,
+          "max_hist_price": 6063.0,
+          "max_hist_date": "2018-04-01",
+          "var_vs_max_pct": -6.4
+        },
+        {
+          "name": "Provençals del Poblenou",
+          "price": 3703.0,
+          "var_monthly_pct": 0.7,
+          "var_quarterly_pct": -2.5,
+          "var_annual_pct": 9.6,
+          "max_hist_price": 3938.0,
+          "max_hist_date": "2014-09-01",
+          "var_vs_max_pct": -6.0
+        },
+        {
+          "name": "Sant Martí de Provençals",
+          "price": 3160.0,
+          "var_monthly_pct": -2.9,
+          "var_quarterly_pct": 1.9,
+          "var_annual_pct": 6.8,
+          "max_hist_price": 3256.0,
+          "max_hist_date": "2024-06-01",
+          "var_vs_max_pct": -2.9
+        }
+      ]
+    },
+    "20251013101948": {
+      "ref_period": "2025-09-01",
+      "district_summary": {
+        "name": "Sant Martí",
+        "price": 4756.0,
+        "var_monthly_pct": -0.1,
+        "var_quarterly_pct": 2.5,
+        "var_annual_pct": 14.1,
+        "max_hist_price": 4763.0,
+        "max_hist_date": "2025-08-01",
+        "var_vs_max_pct": -0.1
+      },
+      "barris": [
+        {
+          "name": "El Besòs",
+          "price": 2630.0,
+          "var_monthly_pct": 0.6,
+          "var_quarterly_pct": 6.6,
+          "var_annual_pct": 25.4,
+          "max_hist_price": 3966.0,
+          "max_hist_date": "2017-08-01",
+          "var_vs_max_pct": -33.7
+        },
+        {
+          "name": "El Camp de l&#039;Arpa del Clot",
+          "price": 4530.0,
+          "var_monthly_pct": 1.8,
+          "var_quarterly_pct": 3.9,
+          "var_annual_pct": 12.4,
+          "max_hist_price": 4530.0,
+          "max_hist_date": "2025-09-01",
+          "var_vs_max_pct": 0.0
+        },
+        {
+          "name": "El Clot",
+          "price": 4795.0,
+          "var_monthly_pct": -1.1,
+          "var_quarterly_pct": 3.8,
+          "var_annual_pct": 21.8,
+          "max_hist_price": 4851.0,
+          "max_hist_date": "2025-08-01",
+          "var_vs_max_pct": -1.1
+        },
+        {
+          "name": "El Parc i la Llacuna del Poblenou",
+          "price": 5286.0,
+          "var_monthly_pct": -0.3,
+          "var_quarterly_pct": 1.6,
+          "var_annual_pct": -0.9,
+          "max_hist_price": 5425.0,
+          "max_hist_date": "2024-12-01",
+          "var_vs_max_pct": -2.6
+        },
+        {
+          "name": "La Verneda i la Pau",
+          "price": 3067.0,
+          "var_monthly_pct": -3.5,
+          "var_quarterly_pct": -5.5,
+          "var_annual_pct": 12.3,
+          "max_hist_price": 3247.0,
+          "max_hist_date": "2025-06-01",
+          "var_vs_max_pct": -5.5
+        },
+        {
+          "name": "La Vila Olímpica del Poblenou",
+          "price": 6554.0,
+          "var_monthly_pct": 2.4,
+          "var_quarterly_pct": 7.1,
+          "var_annual_pct": 9.7,
+          "max_hist_price": 6554.0,
+          "max_hist_date": "2025-09-01",
+          "var_vs_max_pct": 0.0
+        },
+        {
+          "name": "Provençals del Poblenou",
+          "price": 4030.0,
+          "var_monthly_pct": 0.8,
+          "var_quarterly_pct": -6.4,
+          "var_annual_pct": 12.4,
+          "max_hist_price": 4303.0,
+          "max_hist_date": "2025-06-01",
+          "var_vs_max_pct": -6.4
+        },
+        {
+          "name": "Sant Martí de Provençals",
+          "price": 3716.0,
+          "var_monthly_pct": -0.6,
+          "var_quarterly_pct": 0.4,
+          "var_annual_pct": 11.5,
+          "max_hist_price": 3749.0,
+          "max_hist_date": "2025-05-01",
+          "var_vs_max_pct": -0.9
+        }
+      ]
+    }
+  }
+}

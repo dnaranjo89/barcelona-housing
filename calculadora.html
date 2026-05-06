@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>🧮 Calculadora Compra vs Alquiler — Barcelona</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #1a1a2e;
+            color: #e8e8f0;
+            min-height: 100vh;
+        }
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+        header { margin-bottom: 24px; }
+        h1 { margin: 0 0 6px 0; font-size: 1.8em; }
+        .subtitle { color: #aaa; font-size: 0.95em; }
+        .subtitle a { color: #4ecdc4; text-decoration: none; }
+        .layout { display: grid; grid-template-columns: 360px 1fr; gap: 24px; align-items: start; }
+        @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+        .panel {
+            background: #232342;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .panel h2 { margin: 0 0 14px 0; font-size: 1.1em; color: #4ecdc4; }
+        .panel h3 { margin: 18px 0 8px 0; font-size: 0.9em; color: #ffb347; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        .field {
+            display: grid;
+            grid-template-columns: 1fr 110px;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .field label { font-size: 0.85em; color: #cdd; }
+        .field input {
+            background: #1a1a2e;
+            border: 1px solid #3a3a5a;
+            color: #e8e8f0;
+            border-radius: 5px;
+            padding: 6px 8px;
+            font-size: 0.9em;
+            font-family: inherit;
+            text-align: right;
+            width: 100%;
+        }
+        .field input:focus { outline: none; border-color: #4ecdc4; }
+        .field .unit { font-size: 0.75em; color: #888; margin-left: 4px; }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .summary-card {
+            background: #232342;
+            border-radius: 8px;
+            padding: 14px 16px;
+            border-left: 3px solid #4ecdc4;
+        }
+        .summary-card.warn { border-left-color: #ffb347; }
+        .summary-card.bad { border-left-color: #ff6b6b; }
+        .summary-card.good { border-left-color: #6bcf7f; }
+        .summary-card .l { font-size: 0.75em; color: #aaa; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+        .summary-card .v { font-size: 1.4em; font-weight: 600; color: #fff; }
+        .summary-card .sub { font-size: 0.75em; color: #888; margin-top: 2px; }
+
+        .verdict {
+            background: linear-gradient(135deg, #232342, #2a2a4a);
+            border-radius: 10px;
+            padding: 18px 22px;
+            margin-bottom: 20px;
+            border-left: 4px solid #4ecdc4;
+            font-size: 1.05em;
+        }
+        .verdict.buy { border-left-color: #6bcf7f; }
+        .verdict.rent { border-left-color: #ffb347; }
+        .verdict strong { color: #fff; }
+
+        .chart-wrap {
+            background: #232342;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .chart-wrap h2 { margin: 0 0 12px 0; font-size: 1em; color: #4ecdc4; }
+        .chart-container { position: relative; height: 320px; }
+
+        table.evol {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85em;
+        }
+        table.evol th, table.evol td {
+            padding: 8px 10px;
+            text-align: right;
+            border-bottom: 1px solid #2a2a4a;
+        }
+        table.evol th { color: #4ecdc4; font-weight: 500; text-align: right; font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.5px; }
+        table.evol td:first-child, table.evol th:first-child { text-align: left; }
+        table.evol tbody tr:hover { background: rgba(78, 205, 196, 0.05); }
+
+        .note {
+            background: #1a1a2e;
+            border-left: 3px solid #ffb347;
+            padding: 10px 14px;
+            font-size: 0.8em;
+            color: #aaa;
+            border-radius: 4px;
+            margin-top: 14px;
+        }
+        .note strong { color: #ffb347; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧮 Calculadora: ¿Comprar o Alquilar en Barcelona?</h1>
+            <div class="subtitle">
+                Compara coste real, patrimonio y coste de oportunidad a lo largo del tiempo ·
+                <a href="index.html">← Volver al mapa</a>
+            </div>
+        </header>
+
+        <div class="layout">
+            <!-- INPUTS -->
+            <div class="panel">
+                <h2>Parámetros</h2>
+
+                <h3>Vivienda &amp; Hipoteca</h3>
+                <div class="field"><label>Precio vivienda <span class="unit">€</span></label><input type="number" id="precio" value="350000" step="5000"></div>
+                <div class="field"><label>Entrada <span class="unit">%</span></label><input type="number" id="entradaPct" value="20" step="1"></div>
+                <div class="field"><label>Tipo interés <span class="unit">% anual</span></label><input type="number" id="tipo" value="2.5" step="0.1"></div>
+                <div class="field"><label>Plazo <span class="unit">años</span></label><input type="number" id="plazo" value="25" step="1"></div>
+                <div class="field"><label>Gastos compra <span class="unit">%</span></label><input type="number" id="gastosCompra" value="10.5" step="0.5"></div>
+                <div class="field"><label>Reforma inicial <span class="unit">€</span></label><input type="number" id="reforma" value="30000" step="1000"></div>
+
+                <h3>Alquiler</h3>
+                <div class="field"><label>Alquiler equivalente <span class="unit">€/mes</span></label><input type="number" id="alquiler" value="1400" step="50"></div>
+                <div class="field"><label>Subida anual alquiler <span class="unit">%</span></label><input type="number" id="subidaAlq" value="3.0" step="0.1"></div>
+
+                <h3>Costes recurrentes propietario</h3>
+                <div class="field"><label>Comunidad <span class="unit">€/mes</span></label><input type="number" id="comunidad" value="80" step="10"></div>
+                <div class="field"><label>IBI <span class="unit">€/año</span></label><input type="number" id="ibi" value="900" step="50"></div>
+                <div class="field"><label>Seguro hogar <span class="unit">€/año</span></label><input type="number" id="seguro" value="350" step="25"></div>
+                <div class="field"><label>Mantenimiento <span class="unit">% / año</span></label><input type="number" id="mantenimiento" value="1.0" step="0.1"></div>
+
+                <h3>Mercado &amp; oportunidad</h3>
+                <div class="field"><label>Revalorización vivienda <span class="unit">% anual</span></label><input type="number" id="revaloriz" value="2.0" step="0.1"></div>
+                <div class="field"><label>Rentabilidad inversión alternativa <span class="unit">% anual</span></label><input type="number" id="rentabInv" value="7.0" step="0.1"></div>
+
+                <div class="note">
+                    <strong>Cómo funciona el modelo:</strong>
+                    <ul style="margin: 6px 0 0 0; padding-left: 18px; line-height: 1.5;">
+                        <li><strong>Comprar</strong>: hipoteca francesa (cuota fija). Cada mes el propietario paga cuota + comunidad + IBI/12 + seguro/12 + mantenimiento. La vivienda se revaloriza mes a mes.</li>
+                        <li><strong>Alquilar + invertir</strong>: el inquilino invierte de salida el mismo dinero que el comprador desembolsa (entrada + gastos + reforma). Además, cada mes que el alquiler le sale más barato que la propiedad, esa diferencia la suma a la cartera. Todo capitalizado mensualmente a la rentabilidad alternativa.</li>
+                        <li><strong>Patrimonio final</strong> · propietario = valor vivienda − capital pendiente · inquilino = cartera invertida.</li>
+                        <li>El alquiler sube cada año según el % indicado. Todos los % son nominales (incluyen inflación) y brutos de impuestos.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- OUTPUTS -->
+            <div>
+                <div class="verdict" id="verdict">…</div>
+
+                <div class="summary-grid">
+                    <div class="summary-card"><div class="l">Cuota hipoteca</div><div class="v" id="oCuota">—</div><div class="sub" id="oCapital">—</div></div>
+                    <div class="summary-card"><div class="l">Desembolso inicial</div><div class="v" id="oDesembolso">—</div><div class="sub" id="oDesembolsoBreak">—</div></div>
+                    <div class="summary-card"><div class="l">Coste mensual propietario (m1)</div><div class="v" id="oCosteProp">—</div><div class="sub" id="oCosteVsAlq">—</div></div>
+                    <div class="summary-card"><div class="l">Patrimonio final propietario</div><div class="v" id="oPatProp">—</div><div class="sub" id="oValorViv">—</div></div>
+                    <div class="summary-card"><div class="l">Patrimonio final inquilino</div><div class="v" id="oPatInq">—</div><div class="sub">alquila + invierte</div></div>
+                </div>
+
+                <div class="chart-wrap">
+                    <h2>Evolución del patrimonio</h2>
+                    <div class="chart-container"><canvas id="chartPat"></canvas></div>
+                </div>
+
+                <div class="chart-wrap">
+                    <h2>Coste mensual: propietario vs alquiler</h2>
+                    <div class="chart-container"><canvas id="chartCoste"></canvas></div>
+                </div>
+
+                <div class="chart-wrap">
+                    <h2>Tabla por hitos</h2>
+                    <table class="evol">
+                        <thead><tr>
+                            <th>Año</th>
+                            <th>Pagado compra</th>
+                            <th>Pagado alquiler</th>
+                            <th>Capital pendiente</th>
+                            <th>Valor vivienda</th>
+                            <th>Patrim. propietario</th>
+                            <th>Patrim. inquilino</th>
+                            <th>Diferencia</th>
+                        </tr></thead>
+                        <tbody id="evolBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+const fmt = n => new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0 }).format(Math.round(n)) + ' €';
+const fmt2 = n => new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n) + ' €';
+
+const inputs = ['precio','entradaPct','tipo','plazo','gastosCompra','reforma','alquiler','subidaAlq',
+                'comunidad','ibi','seguro','mantenimiento','revaloriz','rentabInv'];
+
+const STORAGE_KEY = 'calculadora_compra_alquiler_v1';
+
+function loadInputs() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        for (const id of inputs) {
+            if (saved[id] !== undefined && saved[id] !== null && !Number.isNaN(saved[id])) {
+                document.getElementById(id).value = saved[id];
+            }
+        }
+    } catch (e) { console.warn('No se pudo cargar localStorage:', e); }
+}
+
+function saveInputs() {
+    try {
+        const out = {};
+        for (const id of inputs) out[id] = document.getElementById(id).value;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(out));
+    } catch (e) { console.warn('No se pudo guardar localStorage:', e); }
+}
+
+function readInputs() {
+    const v = {};
+    for (const id of inputs) v[id] = parseFloat(document.getElementById(id).value) || 0;
+    return v;
+}
+
+function cuotaHipotecaria(capital, tipoAnual, plazoAnos) {
+    const r = tipoAnual / 100 / 12;
+    const n = plazoAnos * 12;
+    if (r === 0) return capital / n;
+    return capital * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+}
+
+function simulate(p) {
+    const entrada = p.precio * p.entradaPct / 100;
+    const gastos = p.precio * p.gastosCompra / 100;
+    const capitalHip = p.precio - entrada;
+    const desembolso = entrada + gastos + p.reforma;
+    const cuota = cuotaHipotecaria(capitalHip, p.tipo, p.plazo);
+
+    const r = p.tipo / 100 / 12;
+    const rRev = p.revaloriz / 100 / 12;
+    const rInv = p.rentabInv / 100 / 12;
+
+    let capPend = capitalHip;
+    let valorViv = p.precio;
+    let alquilerActual = p.alquiler;
+    let totalPagComp = desembolso;
+    let totalPagAlq = 0;
+    let patInq = desembolso;
+
+    const series = { years: [0], totalPagComp: [desembolso], totalPagAlq: [0],
+                     patProp: [valorViv - capPend], patInq: [patInq], capPend: [capPend], valorViv: [p.precio],
+                     costePropMes: [], costeAlqMes: [] };
+
+    // First-month cost (for summary)
+    const mantMes0 = p.precio * p.mantenimiento / 100 / 12;
+    const costePropM1 = cuota + p.comunidad + p.ibi/12 + p.seguro/12 + mantMes0;
+
+    for (let ano = 1; ano <= p.plazo; ano++) {
+        let costePropAnoUlt = 0;
+        for (let mes = 0; mes < 12; mes++) {
+            valorViv *= (1 + rRev);
+            const intereses = capPend * r;
+            const amort = cuota - intereses;
+            capPend -= amort;
+            const mantMes = valorViv * p.mantenimiento / 100 / 12;
+            const costePropMes = cuota + p.comunidad + p.ibi/12 + p.seguro/12 + mantMes;
+            totalPagComp += costePropMes;
+            totalPagAlq += alquilerActual;
+            const ahorro = costePropMes - alquilerActual;
+            patInq *= (1 + rInv);
+            patInq += ahorro;
+            costePropAnoUlt = costePropMes;
+        }
+        series.years.push(ano);
+        series.totalPagComp.push(totalPagComp);
+        series.totalPagAlq.push(totalPagAlq);
+        series.patProp.push(valorViv - Math.max(capPend, 0));
+        series.patInq.push(patInq);
+        series.capPend.push(Math.max(capPend, 0));
+        series.valorViv.push(valorViv);
+        series.costePropMes.push(costePropAnoUlt);
+        series.costeAlqMes.push(alquilerActual);
+        // subir alquiler a fin de año
+        alquilerActual *= (1 + p.subidaAlq / 100);
+    }
+
+    return { entrada, gastos, capitalHip, desembolso, cuota, costePropM1, valorViv, capPend, totalPagComp, totalPagAlq, patInq, series };
+}
+
+let chartPat, chartCoste;
+
+function render() {
+    const p = readInputs();
+    const r = simulate(p);
+
+    // Summary cards
+    document.getElementById('oCuota').textContent = fmt2(r.cuota) + '/mes';
+    document.getElementById('oCapital').textContent = `Capital hipoteca: ${fmt(r.capitalHip)}`;
+    document.getElementById('oDesembolso').textContent = fmt(r.desembolso);
+    document.getElementById('oDesembolsoBreak').textContent =
+        `entrada ${fmt(r.entrada)} + gastos ${fmt(r.gastos)} + reforma ${fmt(p.reforma)}`;
+    document.getElementById('oCosteProp').textContent = fmt2(r.costePropM1) + '/mes';
+    const diff = r.costePropM1 - p.alquiler;
+    const oCosteVsAlq = document.getElementById('oCosteVsAlq');
+    if (diff > 0) oCosteVsAlq.innerHTML = `<span style="color:#ff9090">+${fmt2(diff)}/mes vs alquiler</span>`;
+    else oCosteVsAlq.innerHTML = `<span style="color:#9ce5a8">${fmt2(diff)}/mes vs alquiler</span>`;
+
+    const patProp = r.valorViv - Math.max(r.capPend, 0);
+    document.getElementById('oPatProp').textContent = fmt(patProp);
+    document.getElementById('oValorViv').textContent = `Vivienda final: ${fmt(r.valorViv)}`;
+    document.getElementById('oPatInq').textContent = fmt(r.patInq);
+
+    // Verdict
+    const verdict = document.getElementById('verdict');
+    const delta = patProp - r.patInq;
+    if (delta > 0) {
+        verdict.className = 'verdict buy';
+        verdict.innerHTML = `✅ <strong>COMPRAR</strong> genera <strong>${fmt(delta)}</strong> más de patrimonio que alquilar e invertir, tras ${p.plazo} años.`;
+    } else {
+        verdict.className = 'verdict rent';
+        verdict.innerHTML = `⚠️ <strong>ALQUILAR + INVERTIR</strong> genera <strong>${fmt(-delta)}</strong> más de patrimonio que comprar, tras ${p.plazo} años.`;
+    }
+
+    // Charts
+    const labels = r.series.years;
+    if (chartPat) chartPat.destroy();
+    chartPat = new Chart(document.getElementById('chartPat'), {
+        type: 'line',
+        data: {
+            labels,
+            datasets: [
+                { label: 'Patrimonio propietario', data: r.series.patProp, borderColor: '#6bcf7f', backgroundColor: 'rgba(107,207,127,0.1)', tension: 0.2, fill: true },
+                { label: 'Patrimonio inquilino (alquila+invierte)', data: r.series.patInq, borderColor: '#ffb347', backgroundColor: 'rgba(255,179,71,0.1)', tension: 0.2, fill: true },
+                { label: 'Valor vivienda', data: r.series.valorViv, borderColor: '#4ecdc4', borderDash: [4,4], tension: 0.2, pointRadius: 0 },
+                { label: 'Capital pendiente hipoteca', data: r.series.capPend, borderColor: '#ff6b6b', borderDash: [4,4], tension: 0.2, pointRadius: 0 }
+            ]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+                legend: { labels: { color: '#cdd' } },
+                tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${fmt(ctx.parsed.y)}` } }
+            },
+            scales: {
+                x: { title: { display: true, text: 'Años', color: '#aaa' }, ticks: { color: '#aaa' }, grid: { color: '#2a2a4a' } },
+                y: { ticks: { color: '#aaa', callback: v => fmt(v) }, grid: { color: '#2a2a4a' } }
+            }
+        }
+    });
+
+    if (chartCoste) chartCoste.destroy();
+    chartCoste = new Chart(document.getElementById('chartCoste'), {
+        type: 'line',
+        data: {
+            labels: r.series.years.slice(1),
+            datasets: [
+                { label: 'Coste propietario (último mes del año)', data: r.series.costePropMes, borderColor: '#6bcf7f', tension: 0.2 },
+                { label: 'Alquiler (último mes del año)', data: r.series.costeAlqMes, borderColor: '#ffb347', tension: 0.2 }
+            ]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+                legend: { labels: { color: '#cdd' } },
+                tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${fmt2(ctx.parsed.y)}` } }
+            },
+            scales: {
+                x: { title: { display: true, text: 'Años', color: '#aaa' }, ticks: { color: '#aaa' }, grid: { color: '#2a2a4a' } },
+                y: { ticks: { color: '#aaa', callback: v => fmt(v) }, grid: { color: '#2a2a4a' } }
+            }
+        }
+    });
+
+    // Tabla hitos
+    const hitos = [...new Set([5, 10, 15, 20, 25, p.plazo].filter(h => h <= p.plazo))].sort((a,b)=>a-b);
+    const tbody = document.getElementById('evolBody');
+    tbody.innerHTML = hitos.map(h => {
+        const i = h;
+        const pp = r.series.patProp[i];
+        const pi = r.series.patInq[i];
+        const d = pp - pi;
+        const dColor = d >= 0 ? '#9ce5a8' : '#ff9090';
+        return `<tr>
+            <td>${h}</td>
+            <td>${fmt(r.series.totalPagComp[i])}</td>
+            <td>${fmt(r.series.totalPagAlq[i])}</td>
+            <td>${fmt(r.series.capPend[i])}</td>
+            <td>${fmt(r.series.valorViv[i])}</td>
+            <td>${fmt(pp)}</td>
+            <td>${fmt(pi)}</td>
+            <td style="color:${dColor}">${d >= 0 ? '+' : ''}${fmt(d)}</td>
+        </tr>`;
+    }).join('');
+}
+
+for (const id of inputs) document.getElementById(id).addEventListener('input', () => { saveInputs(); render(); });
+loadInputs();
+render();
+</script>
+</body>
+</html>

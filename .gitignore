@@ -1,0 +1,30 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Excel temp lock files
+~$*.xlsx
+~$*.xls
+
+# Local node modules if any
+node_modules/
+
+# Logs
+*.log
+
+# Python virtualenv (large, contains playwright browser drivers)
+.venv/
+
+# Playwright MCP cache
+.playwright-mcp/
