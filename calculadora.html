@@ -20,7 +20,25 @@
         .subtitle { color: #aaa; font-size: 0.95em; }
         .subtitle a { color: #4ecdc4; text-decoration: none; }
         .layout { display: grid; grid-template-columns: 360px 1fr; gap: 24px; align-items: start; }
-        @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+        @media (max-width: 900px) { .layout { grid-template-columns: 1fr; gap: 16px; } }
+        @media (max-width: 600px) {
+            .container { padding: 12px; }
+            h1 { font-size: 1.25rem; line-height: 1.25; }
+            .subtitle { font-size: 0.8rem; }
+            .panel { padding: 14px; }
+            .panel h2 { font-size: 1rem; }
+            .panel h3 { font-size: 0.78rem; }
+            .field { grid-template-columns: 1fr 95px; gap: 6px; margin-bottom: 6px; }
+            .field label { font-size: 0.78rem; }
+            .field input { padding: 5px 6px; font-size: 0.85rem; }
+            .summary-card { padding: 10px 12px; }
+            .summary-card .v { font-size: 1.1rem; }
+            .verdict { padding: 14px 16px; font-size: 0.95rem; }
+            .chart-wrap { padding: 14px; }
+            .chart-container { height: 240px; }
+            table.evol { font-size: 0.72rem; }
+            table.evol th, table.evol td { padding: 6px 4px; }
+        }
 
         .panel {
             background: #232342;
