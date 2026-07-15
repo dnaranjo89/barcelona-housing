@@ -564,10 +564,12 @@
         function formatValue(v) {
             if (v === null || v === undefined) return '-';
             if (priceData.unit === 'transactions') return Math.round(v).toLocaleString('es-ES');
+            if (priceData.unit === '€/m²·mes') return v.toLocaleString('es-ES', {minimumFractionDigits: 1, maximumFractionDigits: 1});
             return v.toLocaleString('es-ES', {maximumFractionDigits: 0});
         }
         function unitSuffix() {
             return priceData.unit === '€/m²' ? ' €/m²' :
+                   priceData.unit === '€/m²·mes' ? ' €/m²·mes' :
                    priceData.unit === 'transactions' ? ' sales' : '';
         }
 
@@ -599,6 +601,9 @@
                     sourceEl.style.color = '#ffa726';
                 } else if (barriData.level === 'barri') {
                     label = `📊 Datos a nivel de barri (Fotocasa)`;
+                    sourceEl.style.color = '#4ecdc4';
+                } else if (barriData.level === 'municipality') {
+                    label = `🏙️ Precio municipal (Idealista, fuera de BCN ciudad)`;
                     sourceEl.style.color = '#4ecdc4';
                 } else if (barriData.source === 'actual') {
                     label = `📊 ${src ? src.title.split('—').slice(-1)[0].trim() : 'Actual data'}`;

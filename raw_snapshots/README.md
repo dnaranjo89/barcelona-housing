@@ -31,6 +31,15 @@ raw_snapshots/
 ├── idealista_barri_live/            # Reserved for future Playwright dumps
 │   └── (empty — DataDome blocks headless)
 │
+├── idealista_municipis/             # Whole municipalities outside BCN city
+│   ├── montgat.html                 #   Monthly asking €/m² from the /historico/
+│   │                                #   report (Montgat, Maresme). Same
+│   │                                #   data-sortable format as idealista_v2/;
+│   │                                #   parsed by build_data.parse_idealista_municipi.
+│   └── montgat_rent.html            #   Monthly asking RENT €/m²·mes (sparse,
+│                                    #   ends 2022-06). Feeds the `asking_rent`
+│                                    #   indicator. See ADDING_NEW_ZONES.md.
+│
 ├── fotocasa/                        # 73 barris from indice-precio-vivienda
 │   └── <barri-slug>.html            #   One file per barri. Inline JS exposes
 │                                    #   ysd/msd/yrd/mrd base64 vars decoded by

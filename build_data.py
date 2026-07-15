@@ -243,6 +243,99 @@ def parse_idealista_district(slug):
     return out
 
 
+# ------------------------------------------------------------------
+# Municipalities outside Barcelona city (e.g. Montgat, Maresme).
+# Idealista publishes a monthly municipal asking series identical in
+# format to the district /historico/ pages, so we reuse the same regex.
+# The municipal value is the actual published figure (no barri ratio),
+# and is injected into the `asking` indicator under its own map code.
+# Snapshots live in raw_snapshots/idealista_municipis/<slug>.html.
+# ------------------------------------------------------------------
+MUNICIPI_SLUG = {"MG": "montgat"}
+MUNICIPI_META = {"MG": {"name": "Montgat", "district": "Maresme"}}
+
+
+def parse_idealista_municipi(slug):
+    path = os.path.join(ROOT, "raw_snapshots", "idealista_municipis", f"{slug}.html")
+    if not os.path.exists(path):
+        return {}
+    h = open(path, encoding="utf-8").read()
+    rows = re.findall(
+        r'data-sortable="(20\d{2}-\d{2}-01)"[^>]*>[^<]+</td>\s*'
+        r'<td data-sortable="([0-9.]+)"',
+        h)
+    return {d: float(v) for d, v in rows}
+
+
+def build_municipis(allowed_periods=None):
+    """Return {map_code: {period: cell}} for whole municipalities.
+
+    Injected into the `asking` indicator so they render on the same map.
+    If ``allowed_periods`` is given, periods are clipped to it to keep the
+    time-slider domain aligned with the Barcelona district backbone.
+    """
+    out = {}
+    for code, slug in MUNICIPI_SLUG.items():
+        series = parse_idealista_municipi(slug)
+        if not series:
+            print(f"  municipi {slug}: SKIP (no snapshot)", file=sys.stderr)
+            continue
+        meta = MUNICIPI_META[code]
+        per = {}
+        for d, v in series.items():
+            if allowed_periods is not None and d not in allowed_periods:
+                continue
+            per[d] = {
+                "name": meta["name"],
+                "price": round(v, 1),
+                "district": meta["district"],
+                "ratio": 1.0,
+                "ratio_source": "municipal_actual:idealista_press_historico",
+                "source": "municipal_actual",
+                "level": "municipality",
+            }
+        out[code] = per
+        print(f"  municipi {slug}: {len(per)} months", file=sys.stderr)
+    return out
+
+
+def build_municipis_rent():
+    """Return {map_code: {period: cell}} of municipal asking RENT (€/m²·month).
+
+    Parses raw_snapshots/idealista_municipis/<slug>_rent.html. The municipal
+    rent sample is sparse, so no period clipping is applied (this feeds a
+    standalone `asking_rent` indicator, not the Barcelona backbone).
+    """
+    out = {}
+    for code, slug in MUNICIPI_SLUG.items():
+        series = parse_idealista_municipi(f"{slug}_rent")
+        if not series:
+            print(f"  municipi rent {slug}: SKIP (no snapshot)", file=sys.stderr)
+            continue
+        meta = MUNICIPI_META[code]
+        per = {}
+        for d, v in series.items():
+            per[d] = {
+                "name": meta["name"],
+                "price": round(v, 2),
+                "district": meta["district"],
+                "source": "municipal_actual",
+                "level": "municipality",
+            }
+        out[code] = per
+        print(f"  municipi rent {slug}: {len(per)} months", file=sys.stderr)
+    return out
+
+
+def municipis_to_periods(by_code):
+    """Pivot {code: {period: cell}} → {period: {code: cell}}."""
+    out = {}
+    for code, per in by_code.items():
+        for period, cell in per.items():
+            out.setdefault(period, {})[code] = cell
+    return out
+
+
 def _norm(s: str) -> str:
     import unicodedata as _ud
     s = _ud.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
@@ -534,6 +627,13 @@ def main():
     print("Building Idealista monthly indicator (Sant-Andreu/etc districts)...", file=sys.stderr)
     asking_idealista = build_asking_idealista_monthly(asking)
 
+    print("Injecting whole-municipality series (Montgat, ...)...", file=sys.stderr)
+    _bcn_periods = {p for byc in asking_idealista.values() for p in byc}
+    asking_idealista.update(build_municipis(allowed_periods=_bcn_periods))
+
+    print("Building municipal rent series (Montgat, ...)...", file=sys.stderr)
+    municipis_rent = build_municipis_rent()
+
     print("Loading Fotocasa indice-precio-vivienda data...", file=sys.stderr)
     foto_annual, foto_monthly, foto_rent_annual, foto_rent_monthly = load_fotocasa()
 
@@ -593,6 +693,23 @@ def main():
             "data": txns,
         },
     }
+
+    if municipis_rent:
+        rent_data = municipis_to_periods(municipis_rent)
+        indicators["asking_rent"] = {
+            "label": "Alquiler — Idealista municipal (€/m²·mes)",
+            "unit": "€/m²·mes",
+            "description": ("Monthly asking RENT per m² for whole municipalities outside "
+                            "Barcelona city (Idealista sala de prensa /alquiler/.../historico/). "
+                            "Currently: Montgat (Maresme). The municipal rent sample is small, "
+                            "so the series is sparse and its most recent reliable point predates "
+                            "the sale series. Only municipalities appear on the map for this "
+                            "indicator; Barcelona barris are not covered here."),
+            "granularity": "monthly",
+            "source_id": "idealista_press_historico",
+            "periods": sorted(rent_data.keys()),
+            "data": rent_data,
+        }
 
     if foto_annual:
         indicators["fotocasa_sale_annual"] = {
@@ -698,7 +815,11 @@ def main():
             "license": "Idealista terms (educational/non-commercial citation)",
             "indicator": "asking",
             "coverage": "monthly, 2008→present at city/district granularity (4 of 10 districts captured)",
-            "note": "See idealista_districts_sale_history.csv and idealista_barcelona_city_sale_history.csv.",
+            "note": ("See idealista_districts_sale_history.csv and idealista_barcelona_city_sale_history.csv. "
+                     "Whole municipalities outside BCN city (e.g. Montgat, Maresme) are captured from the "
+                     "same /historico/ pages and stored in raw_snapshots/idealista_municipis/; their actual "
+                     "municipal €/m² (no barri ratio, level='municipality') is injected into the `asking` "
+                     "indicator so they render on the map alongside the 73 barris."),
         },
         {
             "id": "github_housepricesbcn",

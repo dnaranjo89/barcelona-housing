@@ -17,6 +17,7 @@ Static site that visualises Barcelona housing prices per *barri* on a Leaflet ch
 ## Data sources
 
 See `bcn_housing_data_sources.md` and `raw_snapshots/README.md` for full provenance.
+To add a zone outside Barcelona city (e.g. Montgat), see **`ADDING_NEW_ZONES.md`**.
 
 Key sources:
 - **Open Data BCN** — quarterly transacted prices per barri (2014-2025)
