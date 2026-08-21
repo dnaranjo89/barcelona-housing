@@ -358,6 +358,11 @@
         .modal-kpi .l { font-size: 0.7rem; color: #8aa; text-transform: uppercase; letter-spacing: 0.5px; }
         .modal-kpi .v { font-size: 1.15rem; font-weight: 600; color: #4ecdc4; margin-top: 2px; }
         .modal-kpi .s { font-size: 0.7rem; color: #888; margin-top: 2px; }
+        .notarial-note {
+            margin: -4px 0 14px; padding: 9px 11px; border-radius: 7px;
+            background: #151c33; color: #9aa6bd; font-size: 0.75rem; line-height: 1.45;
+        }
+        .notarial-note a { color: #8c9eff; }
         .modal-empty { color: #888; font-style: italic; padding: 30px; text-align: center; }
     </style>
 </head>
@@ -453,6 +458,14 @@
             </div>
             <div class="modal-body">
                 <div class="modal-summary" id="histKpis"></div>
+                <div class="notarial-note">
+                    <strong>¿Qué significa “notarial”?</strong>
+                    Es el precio real declarado en la escritura de compraventa ante notario, no el
+                    precio anunciado en portales inmobiliarios. Consulta en Open Data BCN los
+                    <a href="https://opendata-ajuntament.barcelona.cat/data/es/dataset/est-mercat-immobiliari-compravenda-preu-mitja-trimestral" target="_blank" rel="noopener">precios escriturados</a>
+                    y las
+                    <a href="https://opendata-ajuntament.barcelona.cat/data/es/dataset/notaris_compravendes_trans_tip_us" target="_blank" rel="noopener">operaciones notariales</a>.
+                </div>
                 <div class="modal-tabs" id="histTabs"></div>
                 <div class="modal-chart-wrap"><canvas id="histChart"></canvas></div>
                 <div id="histDeepLink" style="margin-top:14px; font-size:0.8rem; color:#888;"></div>
@@ -564,13 +577,18 @@
         function formatValue(v) {
             if (v === null || v === undefined) return '-';
             if (priceData.unit === 'transactions') return Math.round(v).toLocaleString('es-ES');
+            if (priceData.unit === 'incidentes') return Math.round(v).toLocaleString('es-ES');
+            if (priceData.unit === 'inc/1000hab') return v.toLocaleString('es-ES', {minimumFractionDigits: 1, maximumFractionDigits: 1});
             if (priceData.unit === '€/m²·mes') return v.toLocaleString('es-ES', {minimumFractionDigits: 1, maximumFractionDigits: 1});
             return v.toLocaleString('es-ES', {maximumFractionDigits: 0});
         }
         function unitSuffix() {
             return priceData.unit === '€/m²' ? ' €/m²' :
                    priceData.unit === '€/m²·mes' ? ' €/m²·mes' :
-                   priceData.unit === 'transactions' ? ' sales' : '';
+                   priceData.unit === '€/month' ? ' €/month' :
+                   priceData.unit === 'transactions' ? ' sales' :
+                   priceData.unit === 'incidentes' ? ' incidentes' :
+                   priceData.unit === 'inc/1000hab' ? ' /1.000 hab' : '';
         }
 
         function sourceForIndicator() {
@@ -596,7 +614,16 @@
                 const sourceEl = document.getElementById('dataSource');
                 const src = sourceForIndicator();
                 let label;
-                if (barriData.level === 'district') {
+                if (barriData.source === 'consensus') {
+                    const componentNames = (barriData.components || [])
+                        .map(component => component.source.replaceAll('_', ' '))
+                        .join(', ');
+                    label = `Consensus · confidence ${barriData.confidence}/100` +
+                        (componentNames ? ` · ${componentNames}` : '') +
+                        (barriData.spread_pct ? ` · disagreement ${barriData.spread_pct}%` : '');
+                    sourceEl.style.color = barriData.confidence >= 75 ? '#4ecdc4' :
+                        barriData.confidence >= 50 ? '#ffd54f' : '#ffa726';
+                } else if (barriData.level === 'district') {
                     label = `⚠ Datos de distrito (proxy, no del barri exacto)`;
                     sourceEl.style.color = '#ffa726';
                 } else if (barriData.level === 'barri') {
@@ -634,7 +661,8 @@
                 } else { prevQtrEl.textContent = '-'; prevQtrEl.className = ''; }
 
                 // YoY (4 quarters back if quarterly, 1 step back if annual)
-                const yoyStep = priceData.granularity === 'quarterly' ? 4 : 1;
+                const yoyStep = priceData.granularity === 'monthly' ? 12 :
+                    priceData.granularity === 'quarterly' ? 4 : 1;
                 const yearEl = document.getElementById('yearChange');
                 if (currentPeriodIndex >= yoyStep) {
                     const ago = priceData.data[priceData.periods[currentPeriodIndex - yoyStep]]?.[barriCode];
@@ -668,7 +696,7 @@
             const prices = Object.values(periodData).map(d => d.price).filter(p => p > 0);
             if (!prices.length) return;
             const avg = prices.reduce((a, b) => a + b, 0) / prices.length;
-            document.getElementById('avgPrice').textContent = formatValue(avg) + (priceData.unit === '€/m²' ? ' €' : '');
+            document.getElementById('avgPrice').textContent = formatValue(avg) + unitSuffix();
 
             let highest = { price: -Infinity, name: '' }, lowest = { price: Infinity, name: '' };
             for (const data of Object.values(periodData)) {
@@ -731,9 +759,9 @@
             document.getElementById('legendGradient').style.background =
                 'linear-gradient(to right, ' + COLOR_STOPS.join(', ') + ')';
             document.getElementById('minPrice').textContent =
-                minPriceScale.toLocaleString('es-ES') + (priceData.unit === '€/m²' ? '€' : '');
+                minPriceScale.toLocaleString('es-ES') + unitSuffix();
             document.getElementById('maxPrice').textContent =
-                maxPriceScale.toLocaleString('es-ES') + (priceData.unit === '€/m²' ? '€' : '');
+                maxPriceScale.toLocaleString('es-ES') + unitSuffix();
             document.getElementById('legendTitle').textContent = priceData.label;
         }
 
@@ -745,9 +773,10 @@
 
             // Update YoY label
             document.getElementById('prevPeriodLabel').textContent =
+                priceData.granularity === 'monthly' ? 'vs Previous Month' :
                 priceData.granularity === 'quarterly' ? 'vs Previous Quarter' : 'vs Previous Year';
             document.getElementById('yoyLabel').textContent =
-                priceData.granularity === 'quarterly' ? 'vs Same Quarter Last Year' : 'vs Year Before';
+                priceData.granularity === 'annual' ? 'vs Year Before' : 'vs Same Period Last Year';
 
             document.getElementById('indicatorDescription').textContent = priceData.description || '';
             document.getElementById('timeSlider').max = priceData.periods.length - 1;
@@ -796,8 +825,10 @@
 
                 renderIndicatorSelect();
                 renderSources();
-                priceData = datasets.indicators['asking'] || datasets.indicators['transacted'];
-                activeIndicator = datasets.indicators['asking'] ? 'asking' : 'transacted';
+                priceData = datasets.indicators['buy_consensus'] ||
+                    datasets.indicators['asking'] || datasets.indicators['transacted'];
+                activeIndicator = datasets.indicators['buy_consensus'] ? 'buy_consensus' :
+                    datasets.indicators['asking'] ? 'asking' : 'transacted';
 
                 geojsonLayer = L.geoJSON(geoData, { style, onEachFeature }).addTo(map);
                 map.fitBounds(geojsonLayer.getBounds());
@@ -838,6 +869,8 @@
         let histCurrentFeature = null;
 
         const INDICATOR_COLORS = {
+            buy_consensus: '#00e5ff',
+            rent_consensus: '#ffca28',
             transacted: '#7c4dff',
             asking: '#4ecdc4',
             asking_2009_2015: '#80deea',
@@ -879,17 +912,19 @@
         // Tab definitions: each tab shows a curated set of series with consistent units
         const HIST_TABS = [
             { key: 'compra',       label: 'Compra €/m²',   axisTitle: '€/m²',
-              series: ['fotocasa_sale_annual', 'transacted', 'asking', 'asking_2009_2015'] },
+              series: ['buy_consensus', 'fotocasa_sale_annual', 'transacted', 'asking', 'asking_2009_2015'] },
             { key: 'operaciones',  label: 'Operaciones/año', axisTitle: 'ventas/año',
               series: ['transactions'] },
             { key: 'alquiler',     label: 'Alquiler €/mes', axisTitle: '€/mes',
-              series: ['fotocasa_rent_annual', 'fotocasa_rent_monthly'] },
+              series: ['rent_consensus', 'fotocasa_rent_annual', 'fotocasa_rent_monthly'] },
             { key: 'catastral',    label: 'Catastral €/m²', axisTitle: '€/m²',
               series: ['cadastral'] },
         ];
 
         // Short, distinctive labels for the chart legend (avoids 4 "Asking" lines)
         const SHORT_LABELS = {
+            buy_consensus: 'Compra global (consenso)',
+            rent_consensus: 'Alquiler global (granular)',
             fotocasa_sale_annual: 'Fotocasa anual (asking, real barri)',
             fotocasa_sale_monthly: 'Fotocasa últimos 13m (asking)',
             transacted: 'Notarial escriturado (real)',
@@ -909,6 +944,8 @@
 
         // Series styling: which is the "primary" line per tab vs. faded reference lines
         const SERIES_PRIMARY = {
+            buy_consensus: true,
+            rent_consensus: true,
             fotocasa_sale_annual: true,
             transacted: true,
             transactions: true,
@@ -919,6 +956,7 @@
         function bestAskingPoint(history) {
             // Returns the most reliable latest €/m² point: prefer Fotocasa barri, then transacted, then Idealista monthly.
             const order = [
+                { key: 'buy_consensus', label: 'Global consensus' },
                 { key: 'fotocasa_sale_annual', label: 'Fotocasa', requireBarri: true },
                 { key: 'transacted',           label: 'Transacted (notarial)' },
                 { key: 'fotocasa_sale_annual', label: 'Fotocasa (proxy distrito)' }, // accept district fallback
