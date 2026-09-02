@@ -153,13 +153,17 @@
             <div class="panel">
                 <h2>Parámetros</h2>
 
+                <h3>Horizonte</h3>
+                <div class="field"><label>Horizonte de análisis <span class="unit">años</span></label><input type="number" id="horizonte" value="25" step="1" min="1"></div>
+
                 <h3>Vivienda &amp; Hipoteca</h3>
                 <div class="field"><label>Precio vivienda <span class="unit">€</span></label><input type="number" id="precio" value="350000" step="5000"></div>
                 <div class="field"><label>Entrada <span class="unit">%</span></label><input type="number" id="entradaPct" value="20" step="1"></div>
                 <div class="field"><label>Tipo interés <span class="unit">% anual</span></label><input type="number" id="tipo" value="2.5" step="0.1"></div>
-                <div class="field"><label>Plazo <span class="unit">años</span></label><input type="number" id="plazo" value="25" step="1"></div>
+                <div class="field"><label>Plazo hipoteca <span class="unit">años</span></label><input type="number" id="plazo" value="25" step="1" min="1"></div>
                 <div class="field"><label>Gastos compra <span class="unit">%</span></label><input type="number" id="gastosCompra" value="10.5" step="0.5"></div>
                 <div class="field"><label>Reforma inicial <span class="unit">€</span></label><input type="number" id="reforma" value="30000" step="1000"></div>
+                <div class="field"><label>Valor que aporta la reforma <span class="unit">% del gasto</span></label><input type="number" id="reformaValor" value="70" step="5"></div>
 
                 <h3>Alquiler</h3>
                 <div class="field"><label>Alquiler equivalente <span class="unit">€/mes</span></label><input type="number" id="alquiler" value="1400" step="50"></div>
@@ -170,6 +174,7 @@
                 <div class="field"><label>IBI <span class="unit">€/año</span></label><input type="number" id="ibi" value="900" step="50"></div>
                 <div class="field"><label>Seguro hogar <span class="unit">€/año</span></label><input type="number" id="seguro" value="350" step="25"></div>
                 <div class="field"><label>Mantenimiento <span class="unit">% / año</span></label><input type="number" id="mantenimiento" value="1.0" step="0.1"></div>
+                <div class="field"><label>IPC (sube comunidad, IBI y seguro) <span class="unit">% anual</span></label><input type="number" id="ipc" value="2.0" step="0.1"></div>
 
                 <h3>Mercado &amp; oportunidad</h3>
                 <div class="field"><label>Revalorización vivienda <span class="unit">% anual</span></label><input type="number" id="revaloriz" value="2.0" step="0.1"></div>
@@ -178,10 +183,21 @@
                 <div class="note">
                     <strong>Cómo funciona el modelo:</strong>
                     <ul style="margin: 6px 0 0 0; padding-left: 18px; line-height: 1.5;">
-                        <li><strong>Comprar</strong>: hipoteca francesa (cuota fija). Cada mes el propietario paga cuota + comunidad + IBI/12 + seguro/12 + mantenimiento. La vivienda se revaloriza mes a mes.</li>
+                        <li><strong>Comprar</strong>: hipoteca francesa (cuota fija). Cada mes el propietario paga cuota + comunidad + IBI/12 + seguro/12 + mantenimiento. La vivienda se revaloriza mes a mes. <strong>Al acabar el plazo la cuota desaparece</strong> y el coste se desploma.</li>
                         <li><strong>Alquilar + invertir</strong>: el inquilino invierte de salida el mismo dinero que el comprador desembolsa (entrada + gastos + reforma). Además, cada mes que el alquiler le sale más barato que la propiedad, esa diferencia la suma a la cartera. Todo capitalizado mensualmente a la rentabilidad alternativa.</li>
                         <li><strong>Patrimonio final</strong> · propietario = valor vivienda − capital pendiente · inquilino = cartera invertida.</li>
-                        <li>El alquiler sube cada año según el % indicado. Todos los % son nominales (incluyen inflación) y brutos de impuestos.</li>
+                        <li><strong>La reforma</strong> se paga entera de entrada, pero sólo suma al valor de la vivienda el % que indiques. Es un parámetro decisivo: una reforma de 30.000 € que no recupera nada equivale a regalar ~170.000 € de patrimonio a 25 años.</li>
+                        <li><strong>Horizonte ≠ plazo de hipoteca.</strong> Puedes analizar 40 años con hipoteca a 25 y ver los años en que ya no pagas cuota, que es donde comprar gana terreno.</li>
+                        <li>Comunidad, IBI y seguro suben con el IPC; el mantenimiento escala con el valor de la vivienda; el alquiler sube según su propio %.</li>
+                    </ul>
+                </div>
+
+                <div class="note" style="border-left-color:#ff6b6b;">
+                    <strong>Limitaciones que debes tener en cuenta:</strong>
+                    <ul style="margin: 6px 0 0 0; padding-left: 18px; line-height: 1.5;">
+                        <li>El resultado es <strong>muy sensible a la diferencia entre rentabilidad de la inversión y revalorización de la vivienda</strong>. Con los valores por defecto, el empate está en torno al 6 %: por debajo gana comprar, por encima gana alquilar. Mueve ese parámetro antes de sacar conclusiones.</li>
+                        <li>No se aplican <strong>impuestos ni costes de salida</strong>. En la práctica el propietario perdería ~5 % al vender (agencia + plusvalía) y el inquilino tributaría ~19-28 % sobre las plusvalías de la cartera. Esto penaliza más al inquilino, así que el modelo le favorece.</li>
+                        <li>Todos los % son nominales (incluyen inflación). No se modelan la deducción por vivienda habitual, cambios de tipo en hipoteca variable, ni periodos sin inquilino o derramas extraordinarias.</li>
                     </ul>
                 </div>
             </div>
@@ -194,9 +210,9 @@
                     <div class="summary-card"><div class="l">Cuota hipoteca</div><div class="v" id="oCuota">—</div><div class="sub" id="oCapital">—</div></div>
                     <div class="summary-card"><div class="l">Desembolso inicial</div><div class="v" id="oDesembolso">—</div><div class="sub" id="oDesembolsoBreak">—</div></div>
                     <div class="summary-card">
-                        <div class="l">Coste mensual propietario (primer mes)</div>
+                        <div class="l">Desembolso mensual propietario (primer mes)</div>
                         <div class="v" id="oCosteProp">—</div>
-                        <div class="definition">Cuota hipotecaria + comunidad + IBI y seguro mensualizados + mantenimiento estimado.</div>
+                        <div class="definition">Cuota + comunidad + IBI/12 + seguro/12 + mantenimiento. Ojo: parte de la cuota es amortización, que no es gasto — vuelve a ti como patrimonio.</div>
                         <div class="sub" id="oCosteVsAlq">—</div>
                     </div>
                     <div class="summary-card"><div class="l">Patrimonio final propietario</div><div class="v" id="oPatProp">—</div><div class="sub" id="oValorViv">—</div></div>
@@ -211,6 +227,11 @@
                 <div class="chart-wrap">
                     <h2>Coste mensual: propietario vs alquiler</h2>
                     <div class="chart-container"><canvas id="chartCoste"></canvas></div>
+                    <div class="note" style="border-left-color:#4ecdc4;">
+                        <strong>Línea verde vs línea discontinua:</strong> el desembolso incluye la amortización,
+                        que no se pierde. Para comparar de verdad con el alquiler, mira el <em>gasto real</em>.
+                        Cuando la hipoteca termina, el desembolso cae de golpe.
+                    </div>
                 </div>
 
                 <div class="chart-wrap">
@@ -237,8 +258,8 @@
 const fmt = n => new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0 }).format(Math.round(n)) + ' €';
 const fmt2 = n => new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n) + ' €';
 
-const inputs = ['precio','entradaPct','tipo','plazo','gastosCompra','reforma','alquiler','subidaAlq',
-                'comunidad','ibi','seguro','mantenimiento','revaloriz','rentabInv'];
+const inputs = ['horizonte','precio','entradaPct','tipo','plazo','gastosCompra','reforma','reformaValor',
+                'alquiler','subidaAlq','comunidad','ibi','seguro','mantenimiento','ipc','revaloriz','rentabInv'];
 
 const STORAGE_KEY = 'calculadora_compra_alquiler_v1';
 
@@ -266,8 +287,15 @@ function saveInputs() {
 function readInputs() {
     const v = {};
     for (const id of inputs) v[id] = parseFloat(document.getElementById(id).value) || 0;
+    v.plazo = Math.max(1, Math.round(v.plazo));
+    v.horizonte = Math.max(1, Math.round(v.horizonte));
+    v.entradaPct = Math.min(100, Math.max(0, v.entradaPct));
     return v;
 }
+
+// Las tasas de mercado se introducen como % anual efectivo, así que se pasan a
+// mensual de forma geométrica. El tipo hipotecario NO: es un TIN nominal (tipo/12).
+const aMensual = pctAnual => Math.pow(1 + pctAnual / 100, 1 / 12) - 1;
 
 function cuotaHipotecaria(capital, tipoAnual, plazoAnos) {
     const r = tipoAnual / 100 / 12;
@@ -284,39 +312,58 @@ function simulate(p) {
     const cuota = cuotaHipotecaria(capitalHip, p.tipo, p.plazo);
 
     const r = p.tipo / 100 / 12;
-    const rRev = p.revaloriz / 100 / 12;
-    const rInv = p.rentabInv / 100 / 12;
+    const rRev = aMensual(p.revaloriz);
+    const rInv = aMensual(p.rentabInv);
+    const rIpc = aMensual(p.ipc);
 
     let capPend = capitalHip;
-    let valorViv = p.precio;
+    // La reforma sólo se traslada al valor de la vivienda en la parte que se recupera.
+    let valorViv = p.precio + p.reforma * p.reformaValor / 100;
+    let comunidad = p.comunidad, ibi = p.ibi, seguro = p.seguro;
     let alquilerActual = p.alquiler;
     let totalPagComp = desembolso;
     let totalPagAlq = 0;
     let patInq = desembolso;
 
     const series = { years: [0], totalPagComp: [desembolso], totalPagAlq: [0],
-                     patProp: [valorViv - capPend], patInq: [patInq], capPend: [capPend], valorViv: [p.precio],
-                     costePropMes: [], costeAlqMes: [] };
+                     patProp: [valorViv - capPend], patInq: [patInq], capPend: [capPend], valorViv: [valorViv],
+                     costePropMes: [], gastoRealMes: [], costeAlqMes: [] };
 
-    // First-month cost (for summary)
-    const mantMes0 = p.precio * p.mantenimiento / 100 / 12;
-    const costePropM1 = cuota + p.comunidad + p.ibi/12 + p.seguro/12 + mantMes0;
+    const mesesHip = Math.round(p.plazo * 12);
+    let mesGlobal = 0;
+    let costePropM1 = 0, amortM1 = 0;
 
-    for (let ano = 1; ano <= p.plazo; ano++) {
-        let costePropAnoUlt = 0;
+    for (let ano = 1; ano <= p.horizonte; ano++) {
+        let costePropAnoUlt = 0, gastoRealAnoUlt = 0;
         for (let mes = 0; mes < 12; mes++) {
+            mesGlobal++;
             valorViv *= (1 + rRev);
-            const intereses = capPend * r;
-            const amort = cuota - intereses;
-            capPend -= amort;
+
+            // Tras amortizar la hipoteca ya no se paga cuota.
+            let cuotaMes = 0, amort = 0;
+            if (mesGlobal <= mesesHip && capPend > 0.005) {
+                cuotaMes = cuota;
+                const intereses = capPend * r;
+                amort = Math.min(cuota - intereses, capPend);
+                capPend -= amort;
+                if (capPend < 0.005) capPend = 0;
+            }
+
             const mantMes = valorViv * p.mantenimiento / 100 / 12;
-            const costePropMes = cuota + p.comunidad + p.ibi/12 + p.seguro/12 + mantMes;
+            const costePropMes = cuotaMes + comunidad + ibi / 12 + seguro / 12 + mantMes;
+            // Gasto a fondo perdido: la amortización no es coste, se convierte en patrimonio.
+            const gastoRealMes = costePropMes - amort;
+            if (mesGlobal === 1) { costePropM1 = costePropMes; amortM1 = amort; }
+
             totalPagComp += costePropMes;
             totalPagAlq += alquilerActual;
             const ahorro = costePropMes - alquilerActual;
             patInq *= (1 + rInv);
             patInq += ahorro;
+
+            comunidad *= (1 + rIpc); ibi *= (1 + rIpc); seguro *= (1 + rIpc);
             costePropAnoUlt = costePropMes;
+            gastoRealAnoUlt = gastoRealMes;
         }
         series.years.push(ano);
         series.totalPagComp.push(totalPagComp);
@@ -326,12 +373,13 @@ function simulate(p) {
         series.capPend.push(Math.max(capPend, 0));
         series.valorViv.push(valorViv);
         series.costePropMes.push(costePropAnoUlt);
+        series.gastoRealMes.push(gastoRealAnoUlt);
         series.costeAlqMes.push(alquilerActual);
         // subir alquiler a fin de año
         alquilerActual *= (1 + p.subidaAlq / 100);
     }
 
-    return { entrada, gastos, capitalHip, desembolso, cuota, costePropM1, valorViv, capPend, totalPagComp, totalPagAlq, patInq, series };
+    return { entrada, gastos, capitalHip, desembolso, cuota, costePropM1, amortM1, valorViv, capPend, totalPagComp, totalPagAlq, patInq, series };
 }
 
 let chartPat, chartCoste;
@@ -347,10 +395,14 @@ function render() {
     document.getElementById('oDesembolsoBreak').textContent =
         `entrada ${fmt(r.entrada)} + gastos ${fmt(r.gastos)} + reforma ${fmt(p.reforma)}`;
     document.getElementById('oCosteProp').textContent = fmt2(r.costePropM1) + '/mes';
-    const diff = r.costePropM1 - p.alquiler;
-    const oCosteVsAlq = document.getElementById('oCosteVsAlq');
-    if (diff > 0) oCosteVsAlq.innerHTML = `<span style="color:#ff9090">+${fmt2(diff)}/mes vs alquiler</span>`;
-    else oCosteVsAlq.innerHTML = `<span style="color:#9ce5a8">${fmt2(diff)}/mes vs alquiler</span>`;
+    const gastoReal = r.costePropM1 - r.amortM1;
+    const diff = gastoReal - p.alquiler;
+    const signo = diff > 0 ? '+' : '';
+    const color = diff > 0 ? '#ff9090' : '#9ce5a8';
+    document.getElementById('oCosteVsAlq').innerHTML =
+        `De los cuales <strong>${fmt2(r.amortM1)}</strong> son amortización (ahorro).<br>` +
+        `Gasto real a fondo perdido: <strong>${fmt2(gastoReal)}</strong>/mes · ` +
+        `<span style="color:${color}">${signo}${fmt2(diff)}/mes vs alquiler</span>`;
 
     const patProp = r.valorViv - Math.max(r.capPend, 0);
     document.getElementById('oPatProp').textContent = fmt(patProp);
@@ -362,10 +414,10 @@ function render() {
     const delta = patProp - r.patInq;
     if (delta > 0) {
         verdict.className = 'verdict buy';
-        verdict.innerHTML = `✅ <strong>COMPRAR</strong> genera <strong>${fmt(delta)}</strong> más de patrimonio que alquilar e invertir, tras ${p.plazo} años.`;
+        verdict.innerHTML = `✅ <strong>COMPRAR</strong> genera <strong>${fmt(delta)}</strong> más de patrimonio que alquilar e invertir, tras ${p.horizonte} años.`;
     } else {
         verdict.className = 'verdict rent';
-        verdict.innerHTML = `⚠️ <strong>ALQUILAR + INVERTIR</strong> genera <strong>${fmt(-delta)}</strong> más de patrimonio que comprar, tras ${p.plazo} años.`;
+        verdict.innerHTML = `⚠️ <strong>ALQUILAR + INVERTIR</strong> genera <strong>${fmt(-delta)}</strong> más de patrimonio que comprar, tras ${p.horizonte} años.`;
     }
 
     // Charts
@@ -402,7 +454,8 @@ function render() {
         data: {
             labels: r.series.years.slice(1),
             datasets: [
-                { label: 'Coste propietario (último mes del año)', data: r.series.costePropMes, borderColor: '#6bcf7f', tension: 0.2 },
+                { label: 'Desembolso propietario (último mes del año)', data: r.series.costePropMes, borderColor: '#6bcf7f', tension: 0.2 },
+                { label: 'Gasto real propietario (sin amortización)', data: r.series.gastoRealMes, borderColor: '#4ecdc4', borderDash: [5,4], tension: 0.2, pointRadius: 0 },
                 { label: 'Alquiler (último mes del año)', data: r.series.costeAlqMes, borderColor: '#ffb347', tension: 0.2 }
             ]
         },
@@ -421,7 +474,7 @@ function render() {
     });
 
     // Tabla hitos
-    const hitos = [...new Set([5, 10, 15, 20, 25, p.plazo].filter(h => h <= p.plazo))].sort((a,b)=>a-b);
+    const hitos = [...new Set([5, 10, 15, 20, 25, 30, 40, p.plazo, p.horizonte].filter(h => h >= 1 && h <= p.horizonte))].sort((a,b)=>a-b);
     const tbody = document.getElementById('evolBody');
     tbody.innerHTML = hitos.map(h => {
         const i = h;
