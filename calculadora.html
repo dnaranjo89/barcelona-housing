@@ -88,6 +88,7 @@
         .summary-card.good { border-left-color: #6bcf7f; }
         .summary-card .l { font-size: 0.75em; color: #aaa; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
         .summary-card .v { font-size: 1.4em; font-weight: 600; color: #fff; }
+        .summary-card .definition { font-size: 0.72em; color: #aaa; line-height: 1.35; margin-top: 4px; }
         .summary-card .sub { font-size: 0.75em; color: #888; margin-top: 2px; }
 
         .verdict {
@@ -192,7 +193,12 @@
                 <div class="summary-grid">
                     <div class="summary-card"><div class="l">Cuota hipoteca</div><div class="v" id="oCuota">—</div><div class="sub" id="oCapital">—</div></div>
                     <div class="summary-card"><div class="l">Desembolso inicial</div><div class="v" id="oDesembolso">—</div><div class="sub" id="oDesembolsoBreak">—</div></div>
-                    <div class="summary-card"><div class="l">Coste mensual propietario (m1)</div><div class="v" id="oCosteProp">—</div><div class="sub" id="oCosteVsAlq">—</div></div>
+                    <div class="summary-card">
+                        <div class="l">Coste mensual propietario (primer mes)</div>
+                        <div class="v" id="oCosteProp">—</div>
+                        <div class="definition">Cuota hipotecaria + comunidad + IBI y seguro mensualizados + mantenimiento estimado.</div>
+                        <div class="sub" id="oCosteVsAlq">—</div>
+                    </div>
                     <div class="summary-card"><div class="l">Patrimonio final propietario</div><div class="v" id="oPatProp">—</div><div class="sub" id="oValorViv">—</div></div>
                     <div class="summary-card"><div class="l">Patrimonio final inquilino</div><div class="v" id="oPatInq">—</div><div class="sub">alquila + invierte</div></div>
                 </div>
