@@ -10,6 +10,7 @@ Thumbs.db
 __pycache__/
 *.pyc
 *.pyo
+*.egg-info/
 .venv/
 venv/
 
@@ -22,6 +23,10 @@ node_modules/
 
 # Logs
 *.log
+
+# Local application state and secrets
+.env
+data/
 
 # Python virtualenv (large, contains playwright browser drivers)
 .venv/

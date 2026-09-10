@@ -1,0 +1,1 @@
+"""Housing opportunity analysis service."""

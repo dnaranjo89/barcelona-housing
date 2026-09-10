@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oportunidades vivienda</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Barcelona Housing</p>
+      <h1>Oportunidades</h1>
+      <a href="/mapa/">Mapa de barrios y calculadora</a>
+    </div>
+    <form method="post" action="/logout"><button class="secondary">Salir</button></form>
+  </header>
+  <main class="layout">
+    {% if message %}<div class="alert success">{{ message }}</div>{% endif %}
+    {% if error %}<div class="alert error">{{ error }}</div>{% endif %}
+
+    <section class="panel">
+      <div>
+        <h2>Capturar desde Idealista</h2>
+        <p class="muted">
+          Abre tu lista en Safari, espera a que aparezcan los anuncios y ejecuta
+          el marcador <strong>Analizar Idealista</strong>.
+        </p>
+      </div>
+      <div class="actions">
+        <a class="button-link" href="{{ idealista_list_url }}" target="_blank" rel="noreferrer">Abrir mi lista de Idealista</a>
+        <a class="button-link secondary" href="{{ bookmarklet|safe }}">Analizar Idealista</a>
+        <button id="copy-bookmarklet" class="secondary" type="button" data-bookmarklet="{{ bookmarklet }}">Copiar código del marcador</button>
+      </div>
+      <details>
+        <summary>Instalar en Safari para iPhone</summary>
+        <ol>
+          <li>Añade cualquier página a Favoritos y llámala <strong>Analizar Idealista</strong>.</li>
+          <li>Pulsa <strong>Copiar código del marcador</strong>.</li>
+          <li>Edita el favorito y sustituye su dirección por el código copiado.</li>
+          <li>Abre Idealista en Safari y selecciona ese favorito. Safari sustituirá
+              la pestaña por el analizador; después puedes volver atrás.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Alternativa: pegar texto o JSON</summary>
+        <form method="post" action="/imports">
+          <label>Contenido del anuncio
+            <textarea name="input_text" rows="6" placeholder="Pega aquí el texto visible del anuncio."></textarea>
+          </label>
+          <button type="submit">Importar texto</button>
+        </form>
+      </details>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>Ranking</h2>
+          <p class="muted">{{ listings|length }} anuncios guardados</p>
+        </div>
+        <a class="button-link secondary" href="{{ wikibarrio_url }}" target="_blank" rel="noreferrer">
+          Consultar renta y datos del barrio
+        </a>
+      </div>
+      {% if listings %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Puntuación</th>
+              <th>Anuncio</th>
+              <th>Precio</th>
+              <th>€/m² efectivo</th>
+              <th>Vs. mercado</th>
+              <th>Rentabilidad</th>
+              <th>Confianza</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for item in listings %}
+            <tr>
+              <td><span class="score score-{{ 'high' if item.analysis.opportunity_score >= 75 else 'mid' if item.analysis.opportunity_score >= 55 else 'low' }}">{{ item.analysis.opportunity_score }}</span></td>
+              <td>
+                <div class="listing-summary">
+                  {% if item.listing.image_urls %}
+                    <img class="listing-thumbnail" src="{{ item.listing.image_urls[0] }}"
+                         alt="" loading="lazy" referrerpolicy="no-referrer">
+                  {% endif %}
+                  <div>
+                    <a href="/listings/{{ item.id }}"><strong>{{ item.listing.title }}</strong></a>
+                    <div class="muted">{{ item.analysis.market.neighborhood_name or item.listing.neighborhood or "Barrio sin identificar" }}</div>
+                  </div>
+                </div>
+              </td>
+              <td>{{ "{:,.0f}".format(item.listing.price).replace(",", ".") }} €</td>
+              <td>{{ "{:,.0f}".format(item.analysis.effective_price_per_m2).replace(",", ".") }} €</td>
+              <td>
+                {% if item.analysis.discount_to_market_pct is not none %}
+                  {{ "{:+.1f}".format(item.analysis.discount_to_market_pct) }}%
+                {% else %}—{% endif %}
+              </td>
+              <td>
+                {% if item.analysis.gross_yield_pct is not none %}
+                  {{ "%.2f"|format(item.analysis.gross_yield_pct) }}%
+                {% else %}—{% endif %}
+              </td>
+              <td>{{ item.analysis.confidence }}%</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty">Importa el primer anuncio para generar el ranking.</div>
+      {% endif %}
+    </section>
+  </main>
+  <script src="/static/dashboard.js"></script>
+</body>
+</html>

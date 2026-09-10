@@ -1,0 +1,442 @@
+[00:00] El precio metro cuadrado del notariado
+[00:02] es la referencia más fiable que tenemos
+[00:04] a día de hoy para valorar un inmueble en
+[00:06] España, pero es un promedio y un
+[00:07] promedio no tiene en cuenta si el piso
+[00:09] necesita una reforma, si da al norte o
+[00:11] al sur, si el edificio ha pasado o no la
+[00:13] ITE o si la calle es un problema. En
+[00:15] este vídeo te muestro una skill de clot
+[00:18] que he desarrollado para ese dato
+[00:20] del notariado y ponderarlo con la
+[00:21] realidad física de cada inmueble y
+[00:23] obtener así su precio real de venta a
+[00:26] día de hoy. Soy Ron Molera de arte
+[00:27] inversor. Soy inversor especialista en
+[00:29] aplicar la inteligencia artificial en el
+[00:31] sector inmobiliario. Empezamos. Hace
+[00:33] unos años utilizábamos Idealista para eh
+[00:37] hacer una estimación de cuánto se podía
+[00:40] pedir por un piso, ¿no? Cuál era el
+[00:41] valor de ese piso en el mercado. Hace
+[00:43] unos meses apareció el portal
+[00:45] estadístico del notariado y se ha
+[00:47] convertido en la nueva fuente de la
+[00:49] verdad. Porque en lugar de el precio
+[00:51] deseado de venta de un inmueble en
+[00:54] idealista utilizar esos valores, podemos
+[00:56] utilizar el valor real al cual se ha
+[00:58] escriturado, se ha firmado cada una de
+[01:00] las compraventas pues en esa calle, en
+[01:02] ese código postal o en esa o en esa
+[01:04] población. ¿Cuál es el problema del
+[01:06] notariado? pues que aquí tenemos un
+[01:08] promedio y nuestro inmueble puede estar
+[01:11] mejor reformado, puede estar en ruinas,
+[01:13] puede tener mejor o peor orientación,
+[01:15] puede estar en una mejor o peor finca,
+[01:18] puede tener una serie de
+[01:19] características, de criterios que hagan
+[01:21] que pues nuestro inmueble, pues aquí un
+[01:24] ejemplo en el código postal 25002, pues
+[01:27] pueda estar bastante por encima de este
+[01:29] precio de referencia de aquí o bastante
+[01:30] por debajo. En este vídeo te voy a
+[01:32] enseñar cómo vamos a utilizar una skill
+[01:35] de clot que va a ponderar según las
+[01:38] características y la realidad eh física
+[01:41] y del entorno de nuestro inmueble para
+[01:44] poder corregir, poder ponderar este
+[01:46] precio medio del notariado que va a ser
+[01:48] nuestro punto de partida y vamos a ver
+[01:50] si terminamos específicamente para
+[01:52] nuestro inmueble por encima o por debajo
+[01:53] de este precio de metro cuadrado. Y me
+[01:56] preguntaréis, ¿qué es una skill de clot?
+[01:58] Pues aquí os explicaré haciendo un símil
+[02:01] con la película de Matrix, en la cual le
+[02:03] conectan el pincho este en el cuello y
+[02:05] le aprietan un botón y le aprende con fu
+[02:07] o aprende a pilotar un helicóptero. Pues
+[02:10] eso es una skill. Una skill es una
+[02:11] habilidad que la empaquetamos en un
+[02:14] archivo, en un documento que es le
+[02:17] llamamos skill y que la podemos
+[02:18] arrastrar a clot y clot de repente,
+[02:21] igual que en la película de Matrix, pues
+[02:23] eh adquiere esas habilidades con un
+[02:25] proceso, con una metodología, con unas
+[02:27] herramientas, con unos sistemas,
+[02:28] etcétera, que se instalan traspasarle
+[02:31] esa esa skill. ¿Cómo podemos instalar
+[02:33] una skill? Pues venimos a clot, venimos
+[02:35] aquí al apartado de personalizar, en el
+[02:38] apartado aquí abajo de de las skills o
+[02:40] las habilidades, añadir, cargar una
+[02:41] habilidad y simplemente arrastramos esta
+[02:44] skill aquí y se instala. ¿Cómo podemos
+[02:46] utilizar esa skill que hemos instalado?
+[02:48] Pues en una nueva conversación, venimos
+[02:51] por aquí, le damos aquí a la a la
+[02:53] barrita y nos salen pues eh las skills
+[02:56] que podamos tener instaladas. En este
+[02:57] caso vamos a ver cómo eh pues hacemos
+[03:00] una tasación, una valoración eh cómo
+[03:02] ponderamos pues con distintos criterios
+[03:05] eh desde ese punto de partida que es el
+[03:07] eurometro cuadrado del notariado hasta
+[03:10] el euretro cuadrado final que vamos a
+[03:12] aplicar a nuestro inmueble para poder eh
+[03:15] tasarlo, para poder valorar a cuánto
+[03:17] vamos a ser capaces de vender o
+[03:19] simplemente, aunque no queramos vender,
+[03:20] poder ir haciendo estimaciones de cómo
+[03:22] evoluciona el precio eh de mercado de
+[03:24] nuestra cartera de inmuebles o en el
+[03:26] caso de que estemos analizando buscando
+[03:27] un inmueble que queremos comprar, pues
+[03:29] queremos hacer esa estimación de
+[03:30] realmente cuál es su precio, no el que
+[03:32] dice idealista, el que el vendedor se
+[03:34] piensa o cree que puede conseguir por su
+[03:36] inmueble. Perfecto, pues empezamos por
+[03:39] aquí. Le voy a dar aquí a propia
+[03:41] tasación, eh, y le voy a decir, quiero
+[03:45] que me ayudes a hacer una valoración de
+[03:50] un inmueble en el código postal 25002.
+[03:56] Le doy a enviar y lo que va a hacer esta
+[03:58] skill, que la hemos llamado, ¿no? Ya le
+[04:01] damos algo de información que es un
+[04:02] inmueble que está en el el código postal
+[04:04] 25002, lo que va a hacer que ya está
+[04:06] integrado en ese en esos sistemas, ¿no?,
+[04:08] que tiene esa skill que hemos instalado,
+[04:10] esa habilidad que hemos instalado, nos
+[04:11] va a hacer una pequeña entrevista, nos
+[04:13] va a pedir absolutamente todo lo que
+[04:14] necesite para poder generar ese informe
+[04:16] final de cuánto cuesta ese inmueble.
+[04:19] Perfecto. Nos dice que el código postal
+[04:22] eh corresponde a Jda Capital. Necesito
+[04:24] estos datos. Vale, tienes PDF del
+[04:26] notariado. Vale, el notariado, como
+[04:27] hemos dicho, va a ser ese punto de
+[04:29] partida que vamos a a utilizar. Lo
+[04:32] tenemos por aquí, ya lo tenía preparado,
+[04:33] lo voy a descargar y una vez descargado,
+[04:36] se lo vamos a a compartir a a Cloud para
+[04:39] que lo utilice como precio de
+[04:41] referencia. ¿Cuál es el precio de venta
+[04:44] actual? No está en venta, no tengo
+[04:48] precio de venta actual. Vale, no es un
+[04:51] anuncio, es un inmueble que me he
+[04:53] inventado y que vamos a a utilizar.
+[04:55] ¿Tienes captura o enlace de idealista de
+[04:57] la de la zona? Vale, no, esto es para si
+[05:00] lo estuviéramos haciendo respecto a un
+[05:01] anuncio que hemos encontrado y queremos
+[05:02] hacer la valoración. Le enviamos esto y
+[05:05] seguimos con las siguientes preguntas de
+[05:08] la entrevista. ¿Vale? pues nos hace,
+[05:10] bueno, procesa toda la información que
+[05:12] ha podido recopilar del informe del
+[05:14] notariado y nos hará pues abre el bloque
+[05:16] dos de preguntas datos físicos. ¿Cuántos
+[05:19] metros cuadrados construidos tiene? Eh,
+[05:21] tiene 128
+[05:23] m² construidos
+[05:26] y 97,5
+[05:30] m²
+[05:31] útiles. Perfecto. Eh, los útiles ya
+[05:35] sabemos. Año de construcción lo tenía
+[05:37] por aquí. 1967
+[05:40] es el año de construcción.
+[05:44] Perfecto. ¿Qué más? ¿Cuánta año de
+[05:46] construcción? ¿Cuántas habitaciones?
+[05:47] Cuatro habitaciones y dos baños.
+[05:52] Perfecto. ¿En qué planta está? Sexta
+[05:55] planta con ascensor. Tiene dos fachadas
+[06:00] exteriores a norte y sur. Orientación
+[06:04] principal. Vale, tiene terraza o balcón.
+[06:07] Tiene un balcón. Perfecto. Enviamos y a
+[06:11] ver qué nos pregunta a continuación.
+[06:13] Vale, anotado. Bloque tres. Estado del
+[06:17] inmueble. Estado general. Reforma
+[06:19] integral necesaria. Reforma parcial.
+[06:21] Buen estado. Vale, la cocina eh tiene
+[06:25] una reforma integral de hace 2 años,
+[06:31] 2024. La cocina está actualizada. Cocina
+[06:35] totalmente actualizada, baños totalmente
+[06:39] actualizados. Instalaciones de agua y
+[06:44] luz totalmente nuevas. No hay humedades
+[06:50] ni grietas ni ningún problema visible.
+[06:55] Perfecto. De hecho, aquí nos dice, "Si
+[06:57] no tienes fotos a mano, dime todo esto."
+[06:59] Lo hemos contestado, ¿vale? Pero lo que
+[07:01] vamos a hacer es eh tengo por aquí
+[07:02] preparadas algunas fotografías que se
+[07:04] las vamos a compartir para que pueda
+[07:06] también pues visualmente entender el
+[07:10] estado del del inmueble y que también lo
+[07:13] tenga en cuenta en su en su valoración,
+[07:14] en los distintos eh pues ratios que va a
+[07:17] aplicar en la valoración. Perfecto. Le
+[07:19] damos a enviar y que trabaje. Vale, nos
+[07:21] dice, "Excelente, las fotos son muy
+[07:23] claras, esto es lo que veo. Habitaciones
+[07:24] solo laminado de madera, ¿vale? Paredes
+[07:27] blancas impecables, salón, techo con
+[07:29] iluminación empotrada, acabados limpios,
+[07:31] distribución formal, cocina
+[07:33] completamente nueva, baños, ¿vale? Eta,
+[07:35] perfecto. Pues aquí ya vamos viendo cómo
+[07:37] le va a aplicar ciertos ratios, ¿no? En
+[07:39] este caso, pues eh baño, baños
+[07:41] actualizados. Bueno, eh un 1.1 va a
+[07:45] multiplicar el precio metro cuadrado del
+[07:47] notariado de esa zona por 1.1 por una
+[07:49] reforma eh correcta más 0,03 adicional
+[07:52] por cocina y baños, etcétera. ¿Vale? Eh,
+[07:54] edificio y entornos. ¿Cómo están la
+[07:56] fachada? La fachada está en perfecto
+[08:01] estado y las zonas comunes del edificio
+[08:06] también podríamos adjuntarle fotografías
+[08:08] también si las si las tuviéramos. El
+[08:10] edificio tiene la IT. Ha pasado la IT
+[08:14] correctamente.
+[08:15] Adjunto informe técnico de la IT. Vale,
+[08:19] también aquí podemos compartirle este
+[08:23] informe. ¿Hay derramas? Pues no hay
+[08:26] derramas actualmente y entorno tranquilo
+[08:31] al ser una eh calle pequeña de un solo
+[08:36] carril y con poco tráfico, aunque es el
+[08:41] centro de una ciudad como Jeida y
+[08:45] siempre hay eh un entorno eh movido.
+[08:50] Perfecto. pues le vamos a dar a enviar y
+[08:52] que tenga en cuenta todas mis respuestas
+[08:54] más el informe eh satisfactorio de la IT
+[08:56] que tiene este edificio. Perfecto, pues
+[08:58] dice que ya ha leído el informe de de
+[09:00] IT, valoración final favorable, no hay
+[09:03] derramas, ascensor, datos del ascensor,
+[09:06] etcétera, o sea, puede extraer más
+[09:07] información de las zonas comunes,
+[09:09] etcétera, del mismo informe de de la IT.
+[09:11] le aplica un coeficiente de 1.04. Por lo
+[09:14] tanto, ya tenemos antes, creo que era el
+[09:15] 1.13, pues le va a sumar todavía más un
+[09:18] 1.04 por este motivo. Eh, bloque 5co,
+[09:21] empezamos con temas de eficiencia
+[09:23] energética. Tiene certificado
+[09:25] energético. Se lo vamos a compartir
+[09:27] también para que tenga pues toda la
+[09:29] información. Eh, ¿qué tipo de
+[09:31] calefacción no tiene calefacción
+[09:35] o instalación? Tiene instalación de
+[09:38] calefacción.
+[09:39] Es todo eléctrico. ¿Qué más pone por
+[09:42] aquí? La caldera comunitaria es de
+[09:44] gasoil. La caldera comunitaria que había
+[09:49] en el edificio y que aparece en el
+[09:53] informe de la IT se anuló, ya no existe.
+[09:58] ¿Vale? Se lo explicamos. Y finalmente,
+[10:00] ¿las ventanas son de doble
+[10:01] cristalamiento o vidrio simple? Son de
+[10:04] vidrio simple. En las fotos eh se ven
+[10:08] ventanas de aluminio modernas en el
+[10:10] dormitorio principal. Son de toda la son
+[10:12] las mismas ventanas de aluminio en toda
+[10:17] la vivienda. Perfecto. Le damos a
+[10:20] enviar. Perfecto. Tengo todos los datos
+[10:22] necesarios para calcular. Certificado
+[10:24] energético, tal. Tengo todo, genero el
+[10:26] informe, pues ahora se va a poner a
+[10:28] trabajar con toda la información que le
+[10:29] hemos dado, todas las respuestas que le
+[10:31] hemos dado y vamos a tener ese informe
+[10:32] final con la valoración de a cuánto se
+[10:34] podría vender este piso a día de hoy.
+[10:36] Mientras eh Cloud va trabajando en
+[10:38] recopilar y resumir toda esta
+[10:40] información que le hemos compartido para
+[10:42] poder hacer la estimación del precio,
+[10:43] del valor de mercado de este inmueble.
+[10:45] eh si te ha gustado, si te está gustando
+[10:47] este caso de uso para poder estimar
+[10:49] realmente cuánto cuesta pues cualquier
+[10:51] inmueble que tengas en cartera o que
+[10:52] estés pensando en comprar y muchos otros
+[10:55] casos de uso, próximamente en septiembre
+[10:57] voy a lanzar pues o voy a abrir plazas
+[10:59] para mi programa de acompañamiento de 6
+[11:02] meses, uno a uno conmigo y con otros
+[11:04] profesores del programa Propia Growth,
+[11:07] en el que vas a aprender toda la
+[11:08] metodología que aplicamos nosotros en
+[11:11] nuestro día a día como inversores
+[11:12] inmobiliarios, desde cómo analizar
+[11:14] zonas, cómo analizar qué tipos de
+[11:16] inquilinos o avatares de inquilinos
+[11:18] vamos a encontrar en esas zonas, qué
+[11:19] modalidades de inversión funcionan en
+[11:21] cada una de estas zonas que estamos
+[11:22] analizando, cómo eh pues tenemos que
+[11:24] hacer una visita de estos inmuebles,
+[11:26] cómo encontramos oportunidades y cómo
+[11:28] las filtramos teniendo en cuenta las
+[11:29] características que estamos eh buscando.
+[11:32] Eh todo el proceso, hasta la reforma, la
+[11:34] negociación, buscar inquilinos,
+[11:36] gestionar inquilinos, toda la parte de
+[11:38] contabilidad, etcétera, todos siempre
+[11:40] apoyándonos en la IA. Te voy a dejar por
+[11:42] aquí abajo si te interesa saber más
+[11:43] sobre este programa. eh un enlace en la
+[11:46] descripción de este vídeo en el que pues
+[11:48] vas a poder acceder a un grupo de
+[11:49] WhatsApp donde de forma exclusiva porque
+[11:51] todavía no lo he abierto al al público,
+[11:54] va a ser el próximo septiembre en el que
+[11:56] pues os voy a ir contando todo lo que
+[11:58] contiene este programa, todos los
+[12:00] detalles, los secretos y finalmente pues
+[12:02] cuando abra puertas aquellos que estéis
+[12:04] interesados pues que podáis agendar una
+[12:06] llamada conmigo para ver si encaja o no
+[12:09] este programa con vosotros. Pues
+[12:10] seguimos por aquí. Eh, tenemos ya el
+[12:13] informe generado. Voy a eh hacerlo más
+[12:16] grande o voy directamente a descargar el
+[12:19] archivo para poder abrirlo de forma
+[12:21] pantalla completa. Pues tenemos por aquí
+[12:23] el informe, nos hace una ficha del
+[12:25] inmueble con todas las cosas que hemos
+[12:26] ido compartiéndole, la documentación que
+[12:29] le hemos compartido y recopilado. Nos da
+[12:31] pues una estimación la base de mercado,
+[12:33] ¿no?
+[12:34] el dato que nos da el notariado para
+[12:36] este código postal, cuál es el precio de
+[12:39] metro cuadrado, la mediana, el número de
+[12:42] compraventas que ha habido en este
+[12:43] periodo de 12 meses, el precio medio de
+[12:46] las transacciones que han habido reales
+[12:48] que se han firmado en en notariado, el
+[12:50] tamaño promedio de los pisos que se han
+[12:52] eh pues que se ha firmado esa
+[12:53] compraventa todos los datos, estos son
+[12:55] los datos que vienen del del notariado,
+[12:57] pero como decíamos pues este precio de
+[12:59] 1110 € el metro cuadrado construido eh
+[13:02] que se ha firmado en en las notarías,
+[13:04] ¿no?, de de Yida para comprar estos
+[13:06] inmuebles, no tiene por qué ser
+[13:08] exactamente la realidad de nuestro
+[13:10] inmueble. Por este motivo, lo que hace
+[13:12] esta skill es según estos factores, el
+[13:15] estado del inmueble, el el ajuste según
+[13:18] cocina y baños, que son dos piezas,
+[13:20] ¿no?, del inmueble, pues muy
+[13:21] importantes. La planta y el ascensor, la
+[13:24] orientación extras, el tema de
+[13:26] certificado energético, bueno, distintas
+[13:29] el estado del edificio, la IT, etcétera,
+[13:31] pues nos va aplicando unos coeficientes.
+[13:33] Aquí multiplica por 1,1, aquí por 0,03
+[13:36] extra, por 1 1, 1,05.
+[13:40] Por aquí, pues por el tema de la
+[13:41] eficiencia energética, pues aquí
+[13:43] restamos, o sea, perdemos valor en ese
+[13:45] cálculo de euro metro cuadrado, ¿vale? Y
+[13:47] nos acaba saliendo pues que si
+[13:49] convertimos ese eurad que nos da el
+[13:53] notariado, lo multiplicamos por el
+[13:55] resultado final, que es multiplicar por
+[13:57] un 13% más. O sea, este inmueble en
+[13:59] cuestión que hemos utilizado para el
+[14:00] ejemplo está un 13% por encima del
+[14:02] precio promedio que se ha firmado en la
+[14:04] en la zona, porque pues se le ha hecho
+[14:06] una reforma, tiene buenos acabados,
+[14:07] etcétera. Y pues acabamos teniendo que
+[14:09] el precio metro cuadrado final que
+[14:11] corresponde es de 1294,37,
+[14:15] que si lo multiplicamos por los metros
+[14:16] construidos del inmueble, pues acaba
+[14:18] saliendo que este inmueble tiene una
+[14:20] estimación de precio de mercado de
+[14:22] 165,680
+[14:24] € nos da un rango inferior y superior,
+[14:26] ¿vale? nos da un margen de de seguridad
+[14:29] en el que nos podemos mover y después
+[14:31] nos da pues algunas alertas, ¿no?
+[14:33] Factores que presionan el valor, ¿no?
+[14:34] Pues, ¿qué es lo que hace que suban
+[14:36] también? ¿Qué es lo que hace que bajen,
+[14:38] incluso qué potencial de mejora tiene
+[14:41] sobre el valor estimado, ¿no? Que
+[14:42] podríamos eh cambiar, ¿no? Para mejorar
+[14:45] pues el certificado energético, pasar de
+[14:46] una E a una D, qué nos costaría hacer
+[14:48] estas estas actuaciones, las ventanas,
+[14:51] etcétera. Pues todo esto tiene un coste,
+[14:54] pero que después también lo que hace es
+[14:55] revalorizar el precio de ese inmueble.
+[14:58] Un veredicto final que tenemos por aquí,
+[15:00] que podemos utilizar para pues acabar de
+[15:02] tomar una conclusión de a qué valor
+[15:03] tiene ese inmueble. Pues ya sabéis, esta
+[15:06] es la forma de sacar la tercera derivada
+[15:09] de la valoración de un inmueble. Hace
+[15:11] unos años utilizamos eh idealista los
+[15:13] datos de los anuncios, incluso existían
+[15:16] algunas calculadoras donde ponías
+[15:17] ciertos datos, pero que estaban basados
+[15:19] también en muchos casos en en los datos
+[15:21] de los portales. Hace unos meses tenemos
+[15:23] a nuestra disposición el portal del
+[15:24] notariado, el cual es un valor más
+[15:26] cercano a la realidad que idealista.
+[15:29] Pero finalmente esta tercera derivada,
+[15:30] este tercer valor que debemos de
+[15:32] utilizar es ponderando según los
+[15:34] coeficientes de de la realidad pues
+[15:36] física del inmueble, del edificio y de
+[15:39] la zona. y finalmente tener este pues
+[15:41] este valor final mucho más preciso. Como
+[15:43] te decía anteriormente, si quieres
+[15:44] aprender a utilizar este caso de uso o
+[15:47] muchos otros que vivimos en nuestro día
+[15:48] a día como inversores inmobiliarios, ya
+[15:50] sea en buscar y analizar oportunidades,
+[15:53] en negociarlas y después en la gestión
+[15:55] del día a día, ya sea de inquilinos, ya
+[15:57] sea de mejoras, de mantenimientos, toda
+[16:01] la parte de contabilidad, fiscalidad,
+[16:03] escalado, etcétera, pues eh próximamente
+[16:05] en septiembre os voy a presentar el
+[16:07] programa de acompañamiento de 6 meses
+[16:09] uno a uno conmigo y con profesores,
+[16:11] sesiones todas las semanas. con
+[16:13] profesores tanto de inteligencia
+[16:15] artificial como de automatizaciones y la
+[16:18] parte también de real estate, de
+[16:19] inversión inmobiliaria. Todos mis
+[16:21] sistemas IA instalados y personalizados
+[16:24] para ti cuando finalizas el programa.
+[16:26] Sesiones de trabajo individuales
+[16:28] contigo, conmigo y con distintos
+[16:31] profesores del del programa. Esto es lo
+[16:33] que pues vas a poder eh conseguir en
+[16:35] este programa de propia Groz, que
+[16:36] próximamente voy a abrir algunas plazas
+[16:39] eh seguramente a final de septiembre,
+[16:40] principio de de octubre. Si te interesa
+[16:42] saber más, tienes por aquí abajo en la
+[16:44] descripción de este vídeo un enlace a un
+[16:46] grupo de WhatsApp donde voy a ir
+[16:47] contando más detalles y avisar también
+[16:50] pues cuando abra puertas para que no te
+[16:51] quedes sin una de estas plazas que voy a
+[16:53] abrir próximamente. Pues nada, nos vemos
+[16:55] en el siguiente vídeo.

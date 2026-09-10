@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=75,<76"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "barcelona-housing-opportunities"
+version = "0.1.0"
+description = "Private housing opportunity analysis dashboard"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "azure-identity>=1.19,<2",
+  "fastapi>=0.115.6,<0.116",
+  "gunicorn>=23,<24",
+  "jinja2>=3.1.5,<3.2",
+  "openai>=1.68,<2",
+  "pydantic>=2.10.4,<2.11",
+  "pypdf>=5.3,<6",
+  "python-multipart>=0.0.20,<0.1",
+  "uvicorn[standard]>=0.34,<0.35",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx>=0.28.1,<0.29",
+  "mypy>=1.14.1,<1.15",
+  "pytest>=8.3.4,<8.4",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["app"]

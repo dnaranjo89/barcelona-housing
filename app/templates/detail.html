@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ item.listing.title }}</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/valuation.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <a href="/" class="back">← Ranking</a>
+      <h1>{{ item.listing.title }}</h1>
+      <p class="muted">{{ item.listing.address or item.analysis.market.neighborhood_name or item.listing.neighborhood or "" }}</p>
+    </div>
+    <form method="post" action="/listings/{{ item.id }}/reanalyze">
+      <button class="secondary">Reanalizar</button>
+    </form>
+  </header>
+  <main class="layout">
+    {% if item.listing.image_urls %}
+    <section class="panel">
+      <div class="photo-gallery">
+        {% for image_url in item.listing.image_urls %}
+          <a href="{{ image_url }}" target="_blank" rel="noreferrer">
+            <img src="{{ image_url }}" alt="Foto {{ loop.index }} de {{ item.listing.title }}"
+                 loading="lazy" referrerpolicy="no-referrer">
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="hero-grid">
+      <div class="panel score-card">
+        <p class="eyebrow">Oportunidad</p>
+        <div class="hero-score">{{ item.analysis.opportunity_score }}<small>/100</small></div>
+        <p>Confianza {{ item.analysis.confidence }}%</p>
+        {% if item.analysis.ai %}
+          <span class="recommendation">{{ item.analysis.ai.recommendation.value.replace("_", " ") }}</span>
+        {% endif %}
+      </div>
+      <div class="panel metrics">
+        <div><span>Precio</span><strong>{{ "{:,.0f}".format(item.listing.price).replace(",", ".") }} €</strong></div>
+        <div><span>Precio anunciado</span><strong>{{ "{:,.0f}".format(item.analysis.price_per_m2).replace(",", ".") }} €/m²</strong></div>
+        <div><span>Coste total</span><strong>{{ "{:,.0f}".format(item.analysis.acquisition_cost).replace(",", ".") }} €</strong></div>
+        <div><span>ITP estimado</span><strong>{{ "{:,.0f}".format(item.analysis.transfer_tax).replace(",", ".") }} €</strong></div>
+        <div><span>Otros gastos</span><strong>{{ "{:,.0f}".format(item.analysis.other_purchase_costs).replace(",", ".") }} €</strong></div>
+        <div><span>€/m² efectivo</span><strong>{{ "{:,.0f}".format(item.analysis.effective_price_per_m2).replace(",", ".") }} €/m²</strong></div>
+        <div><span>Descuento mercado</span><strong>{{ "{:+.1f}%".format(item.analysis.discount_to_market_pct) if item.analysis.discount_to_market_pct is not none else "—" }}</strong></div>
+        <div><span>Rentabilidad bruta</span><strong>{{ "%.2f%%"|format(item.analysis.gross_yield_pct) if item.analysis.gross_yield_pct is not none else "—" }}</strong></div>
+      </div>
+    </section>
+
+        <section class="panel valuation" id="valuation" aria-labelledby="valuation-title"
+                 data-listing-id="{{ item.id }}"
+                 data-valuation="{{ valuation.model_dump(mode='json')|tojson|forceescape }}">
+          <h2 id="valuation-title">Valoración ajustada del inmueble</h2>
+          <p>Estimación independiente: no modifica la puntuación ni el ranking. Coeficientes heurísticos,
+            no calibrados; <strong>no es una tasación profesional</strong>. Valor en el estado actual,
+            sin impuestos ni costes de compra.</p>
+          <p class="muted">La confianza corresponde a la evidencia de IA, no a tus ajustes.
+            Los ajustes manuales guardados se conservan al reanalizar o reimportar.</p>
+          <noscript><p class="alert error">Activa JavaScript para editar y guardar los factores. Los valores siguientes son de consulta.</p></noscript>
+          <p id="valuation-status" class="valuation-status" role="status" aria-live="polite">Valoración actual · sin cambios pendientes.</p>
+          <p id="valuation-error" class="alert error" role="alert" hidden></p>
+          <div id="valuation-summary" class="metrics valuation-metrics" aria-label="Resumen de la valoración">
+            {% for key, label, unit, decimals in [
+              ('raw_multiplier', 'Multiplicador bruto', '×', 4),
+              ('multiplier', 'Multiplicador aplicado', '×', 4),
+              ('base_price_m2', 'Precio base', ' €/m²', 1),
+              ('adjusted_price_m2', 'Precio ajustado', ' €/m²', 1),
+              ('estimated_value', 'Valor central', ' €', 0),
+              ('value_low', 'Escenario bajo', ' €', 0),
+              ('value_high', 'Escenario alto', ' €', 0),
+              ('discount_to_value_pct', 'Descuento del anuncio frente al valor', ' %', 1),
+              ('uncertainty_pct', 'Amplitud del escenario (±)', ' %', 2)
+            ] %}
+            <div><span>{{ label }}</span><strong data-metric="{{ key }}" data-unit="{{ unit }}" data-decimals="{{ decimals }}">{{ (("{:,.%df}" % decimals).format(valuation[key]).replace(",", "_").replace(".", ",").replace("_", ".") ~ unit) if valuation[key] is not none else "—" }}</strong></div>
+            {% endfor %}
+          </div>
+          <p class="valuation-provenance">Fuente base: <span data-summary="base_source">{{ valuation.base_source }}</span>.
+            Periodo: <span data-summary="base_period">{{ valuation.base_period or "—" }}</span>.
+            Reglas: <span data-summary="rules_version">{{ valuation.rules_version }}</span>.</p>
+          <p class="muted">La horquilla es un escenario orientativo, no un intervalo estadístico de confianza.
+            Un descuento negativo indica que el anuncio supera el valor central.</p>
+          <div class="valuation-warnings" aria-labelledby="valuation-warnings-title">
+            <h3 id="valuation-warnings-title">Advertencias de la valoración</h3>
+            <ul id="valuation-warnings">{% for warning in valuation.warnings %}<li>{{ warning }}</li>{% endfor %}</ul>
+          </div>
+          <form id="valuation-form" aria-describedby="valuation-edit-help">
+            <p id="valuation-edit-help" class="muted">Elegir un criterio rellena su coeficiente por defecto.
+              Escribir un coeficiente lo convierte en personalizado. Restaurar elimina el ajuste manual
+              y usa la propuesta actual de IA. Nada se guarda hasta pulsar «Guardar cambios».</p>
+            <fieldset id="valuation-editors" disabled>
+              <legend class="valuation-sr-only">Editar los siete factores de valoración</legend>
+              <div class="valuation-factors">
+                {% for factor in valuation.factors %}
+                {% for rule in factor_rules if rule.key == factor.key %}
+                <section class="valuation-factor" data-factor="{{ factor.key.value }}"
+                         data-rule="{{ rule.model_dump(mode='json')|tojson|forceescape }}"
+                         aria-labelledby="factor-{{ factor.key.value }}-title">
+                  <h3 id="factor-{{ factor.key.value }}-title">{{ factor.label }}</h3>
+                  <p class="valuation-badge" data-field="mode">{{ "Ajuste manual guardado" if factor.override is not none else "Propuesta de IA" }}</p>
+                  <dl class="valuation-evidence">
+                    <dt>Criterio de IA</dt>
+                    <dd data-field="criterion">{% for criterion in rule.criteria if criterion.id == factor.observation.criterion %}{{ criterion.label }}{% endfor %}</dd>
+                    <dt>Evidencia</dt><dd data-field="evidence">{{ factor.observation.evidence or "Sin evidencia disponible." }}</dd>
+                    <dt>Fuente</dt><dd data-field="source">{{ factor.observation.source }}</dd>
+                    <dt>Confianza de la evidencia</dt><dd data-field="confidence">{{ "%.0f"|format(factor.observation.confidence * 100) }} %</dd>
+                    <dt>Coeficiente propuesto por IA</dt><dd data-field="proposed">{{ factor.proposed_coefficient }}×</dd>
+                    <dt>Coeficiente efectivo</dt><dd data-field="applied">{{ factor.applied_coefficient }}×</dd>
+                  </dl>
+                  <p class="muted" data-field="note" {% if not factor.note %}hidden{% endif %}>{{ factor.note or "" }}</p>
+                  <div class="valuation-inputs">
+                    <label for="factor-{{ factor.key.value }}-criterion">Criterio del ajuste
+                      <select id="factor-{{ factor.key.value }}-criterion" data-input="criterion">
+                        <option value="" {% if factor.override is not none and factor.override.criterion is none %}selected{% endif %}>Coeficiente personalizado</option>
+                        {% for criterion in rule.criteria %}
+                        <option value="{{ criterion.id }}" {% if (factor.override.criterion if factor.override is not none else factor.observation.criterion) == criterion.id %}selected{% endif %}>{{ criterion.label }}</option>
+                        {% endfor %}
+                      </select>
+                    </label>
+                    <label for="factor-{{ factor.key.value }}-coefficient">Coeficiente efectivo
+                      <input id="factor-{{ factor.key.value }}-coefficient" data-input="coefficient"
+                             type="number" inputmode="decimal" min="{{ rule.minimum }}" max="{{ rule.maximum }}"
+                             step="any" required value="{{ factor.applied_coefficient }}"
+                             aria-describedby="factor-{{ factor.key.value }}-bounds">
+                      <small id="factor-{{ factor.key.value }}-bounds">Permitido: {{ rule.minimum }}–{{ rule.maximum }}</small>
+                    </label>
+                  </div>
+                  <label for="factor-{{ factor.key.value }}-reason">Motivo del ajuste manual (opcional)
+                    <textarea id="factor-{{ factor.key.value }}-reason" data-input="reason" rows="2" maxlength="500"
+                              placeholder="Explica por qué corriges la propuesta">{{ factor.override.reason if factor.override is not none else "" }}</textarea>
+                  </label>
+                  <button type="button" class="secondary valuation-reset" data-reset>Restaurar propuesta de IA<span class="valuation-sr-only">: {{ factor.label }}</span></button>
+                </section>
+                {% endfor %}
+                {% endfor %}
+              </div>
+              <div class="actions">
+                <button type="submit" id="valuation-save" disabled>Guardar cambios</button>
+                <button type="button" class="secondary" id="valuation-reset-all">Restaurar todos a IA</button>
+              </div>
+            </fieldset>
+          </form>
+        </section>
+
+    <section class="panel">
+      <h2>Desglose</h2>
+      {% for label, value, max_value in [
+        ("Precio frente a mercado", item.analysis.breakdown.market_price, 40),
+        ("Rentabilidad", item.analysis.breakdown.rental_return, 15),
+        ("Dinámica del mercado", item.analysis.breakdown.market_dynamics, 15),
+        ("Calidad del inmueble", item.analysis.breakdown.property_quality, 20),
+        ("Resistencia a riesgos", item.analysis.breakdown.risk_resilience, 10)
+      ] %}
+      <div class="bar-row">
+        <span>{{ label }}</span>
+        <div class="bar"><i style="width: {{ value / max_value * 100 }}%"></i></div>
+        <strong>{{ value }}/{{ max_value }}</strong>
+      </div>
+      {% endfor %}
+    </section>
+
+    {% if item.analysis.ai %}
+    <section class="panel">
+      <h2>Análisis de IA</h2>
+      <p class="summary">{{ item.analysis.ai.summary }}</p>
+      <div class="columns">
+        <div><h3>Ventajas</h3><ul>{% for value in item.analysis.ai.pros %}<li>{{ value }}</li>{% endfor %}</ul></div>
+        <div><h3>Riesgos</h3><ul>{% for value in item.analysis.ai.risks %}<li>{{ value }}</li>{% endfor %}</ul></div>
+        <div><h3>Preguntas</h3><ul>{% for value in item.analysis.ai.questions %}<li>{{ value }}</li>{% endfor %}</ul></div>
+      </div>
+      <p><strong>Estado:</strong> {{ item.analysis.ai.condition_assessment }}</p>
+    </section>
+    {% endif %}
+
+    <section class="panel">
+      <h2>Referencia del barrio</h2>
+      <div class="metrics">
+        <div><span>Consenso compra</span><strong>{{ "{:,.0f}".format(item.analysis.market.buy_price_m2).replace(",", ".") + " €/m²" if item.analysis.market.buy_price_m2 else "—" }}</strong><small>{{ item.analysis.market.buy_period or "" }}</small></div>
+        <div><span>Precio escriturado</span><strong>{{ "{:,.0f}".format(item.analysis.market.transacted_price_m2).replace(",", ".") + " €/m²" if item.analysis.market.transacted_price_m2 else "—" }}</strong><small>{{ item.analysis.market.transacted_period or "" }}</small></div>
+        <div><span>Alquiler estimado</span><strong>{{ "{:,.0f}".format(item.analysis.market.rent_monthly).replace(",", ".") + " €/mes" if item.analysis.market.rent_monthly else "—" }}</strong><small>{{ item.analysis.market.rent_period or "" }}</small></div>
+        <div><span>Tendencia anual</span><strong>{{ "{:+.1f}%".format(item.analysis.market.annual_trend_pct) if item.analysis.market.annual_trend_pct is not none else "—" }}</strong></div>
+        <div><span>Operaciones</span><strong>{{ item.analysis.market.transactions_annual or "—" }}</strong><small>{{ item.analysis.market.transactions_period or "" }}</small></div>
+        <div><span>Conflictividad /1.000</span><strong>{{ item.analysis.market.conflict_per_1000 or "—" }}</strong><small>{{ item.analysis.market.conflict_period or "" }}</small></div>
+      </div>
+    </section>
+
+    {% if item.analysis.warnings %}
+    <section class="panel warning-panel">
+      <h2>Advertencias</h2>
+      <ul>{% for warning in item.analysis.warnings %}<li>{{ warning }}</li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+
+    <section class="panel">
+      <h2>Historial</h2>
+      <table>
+        <thead><tr><th>Fecha</th><th>Precio</th><th>Puntuación</th></tr></thead>
+        <tbody>
+        {% for point in history %}
+          <tr><td>{{ point.captured_at[:19].replace("T", " ") }}</td><td>{{ "{:,.0f}".format(point.price).replace(",", ".") }} €</td><td>{{ point.score }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      {% if item.listing.source_url %}<p><a href="{{ item.listing.source_url }}" rel="noreferrer">Abrir anuncio original</a></p>{% endif %}
+    </section>
+  </main>
+</body>
+</html>
